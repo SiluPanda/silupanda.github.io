@@ -5,16 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Universal Context Manager — Local-first, human-governed context for AI coding tools."
+      content="Universal Context Manager keeps context for AI coding tools local, scoped, and reviewable."
     >
-    <meta name="theme-color" content="#000000">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#fbfaf7">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Universal Context Manager">
     <meta
       property="og:description"
-      content="Local-first, human-governed context for AI coding tools."
+      content="A local place to manage the context shared with AI coding tools."
     >
     <meta
       property="og:image"
@@ -26,10 +25,9 @@
     <link rel="canonical" href="https://silupanda.github.io/ucm/">
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <link rel="manifest" href="site.webmanifest">
+    <link rel="stylesheet" href="styles.css">
 
     <title>Universal Context Manager</title>
-
-    <link rel="stylesheet" href="styles.css">
 
     <script type="application/ld+json">
       {
@@ -38,7 +36,7 @@
         "name": "Universal Context Manager",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "macOS",
-        "description": "Local-first, human-governed context for AI coding tools.",
+        "description": "A local place to manage the context shared with AI coding tools.",
         "url": "https://silupanda.github.io/ucm/",
         "codeRepository": "https://github.com/SiluPanda/universal-context-manager",
         "license": "https://www.apache.org/licenses/LICENSE-2.0"
@@ -46,365 +44,115 @@
     </script>
   </head>
   <body>
-    <!-- Apple-style Navigation Bar -->
-    <header class="nav-bar" data-nav>
-      <div class="nav-content">
-        <a class="nav-brand" href="#top">
-          <img src="assets/logo.svg" alt="UCM" width="20" height="20">
-          <span>Universal Context Manager</span>
-        </a>
-
-        <nav class="nav-links" id="site-nav">
-          <a href="#overview">Overview</a>
-          <a href="#scopes">Scopes</a>
-          <a href="#governance">Governance</a>
-          <a href="#install">Install</a>
-          <a href="#privacy">Privacy</a>
-          <a class="nav-subtle" href="../index.html">Silu Panda</a>
-          <a
-            class="nav-cta"
-            href="https://github.com/SiluPanda/universal-context-manager"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="home-link" href="../index.html">Silu Panda</a>
+        <nav aria-label="Project links">
+          <a href="https://github.com/SiluPanda/universal-context-manager">GitHub</a>
+          <a href="https://github.com/SiluPanda/universal-context-manager/tree/main/docs">Docs</a>
         </nav>
-
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          data-nav-toggle
-        >
-          <span class="nav-toggle-bar"></span>
-          <span class="nav-toggle-bar"></span>
-        </button>
       </div>
     </header>
 
-    <main id="top">
-      <!-- Hero Section -->
-      <section class="hero-section" id="overview">
-        <div class="container hero-container">
-          <p class="hero-kicker">Universal Context Manager</p>
-          <h1 class="hero-title">
-            Context governed.<br>
-            <span class="hero-title-muted">Not guessed.</span>
-          </h1>
-          <p class="hero-intro">
-            One local source of truth for your AI coding tools. Reviewable, scoped, and completely private on your machine.
+    <main>
+      <section class="hero">
+        <div class="text-column">
+          <div class="project-label">
+            <img src="assets/logo.svg" alt="" width="30" height="30">
+            <span>Open source project</span>
+          </div>
+
+          <h1>Universal Context Manager</h1>
+          <p class="lead">
+            Keep the context used by your AI coding tools in one local, reviewable place.
+          </p>
+          <p>
+            I built UCM because project instructions tend to end up in several files—or disappear
+            with the chat that created them. UCM keeps the useful parts in a small local library and
+            shows exactly what each tool will receive.
           </p>
 
-          <div class="hero-actions">
-            <a class="btn-apple btn-apple-primary" href="#install">Install from source</a>
-            <a
-              class="btn-apple btn-apple-link"
-              href="https://github.com/SiluPanda/universal-context-manager"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View repository <span class="arrow">&rsaquo;</span>
-            </a>
-          </div>
-
-          <!-- Hero Product Image -->
-          <div class="hero-image-wrap">
-            <div class="hero-window">
-              <div class="hero-window-bar">
-                <div class="mac-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <span class="window-caption">Universal Context Manager &mdash; Library</span>
-              </div>
-              <img
-                src="assets/desktop-library.png"
-                alt="Universal Context Manager Desktop interface"
-                width="1440"
-                height="1000"
-                loading="eager"
-              >
-            </div>
-            <p class="hero-caption">macOS desktop application backed by SQLite and local daemon.</p>
+          <div class="hero-links">
+            <a class="primary-link" href="#install">Install from source</a>
+            <a href="https://github.com/SiluPanda/universal-context-manager">View the repository</a>
           </div>
         </div>
+
+        <figure class="product-shot">
+          <img
+            src="assets/desktop-library.png"
+            alt="The UCM desktop library showing project context and its revision history"
+            width="1440"
+            height="1000"
+          >
+          <figcaption>The desktop app, shown with sample data.</figcaption>
+        </figure>
       </section>
 
-      <!-- Key Numbers Section -->
-      <section class="metrics-section">
-        <div class="container">
-          <div class="metrics-grid">
-            <div class="metric-item">
-              <span class="metric-num">3</span>
-              <span class="metric-title">Ordered scopes</span>
-              <p class="metric-desc">Global, Project, and Task layers with deterministic precedence.</p>
-            </div>
-            <div class="metric-item">
-              <span class="metric-num">1</span>
-              <span class="metric-title">Review inbox</span>
-              <p class="metric-desc">Inspect, edit, or reject agent memory proposals before they become durable.</p>
-            </div>
-            <div class="metric-item">
-              <span class="metric-num">0</span>
-              <span class="metric-title">Cloud telemetry</span>
-              <p class="metric-desc">100% local storage over SQLite and private Unix domain sockets.</p>
-            </div>
-          </div>
-        </div>
+      <section class="page-section text-column">
+        <h2>What it does</h2>
+        <ul class="plain-list">
+          <li>
+            <strong>Keeps context organized.</strong> Separate guidance that applies everywhere from
+            project rules and short-lived task notes.
+          </li>
+          <li>
+            <strong>Puts changes in front of you.</strong> Review agent suggestions, keep a revision
+            history, and restore an earlier version when needed.
+          </li>
+          <li>
+            <strong>Shares one source with different tools.</strong> UCM currently includes adapters
+            for Codex and Claude Code, plus an MCP server for other clients.
+          </li>
+        </ul>
       </section>
 
-      <!-- Scopes Hierarchy Section -->
-      <section class="section-block" id="scopes">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-kicker">Context Hierarchy</p>
-            <h2 class="section-title">Three simple layers.</h2>
-            <p class="section-subtitle">
-              Instead of dumping massive messy prompts into every tool, UCM separates enduring policy from repository standards and task handoffs.
-            </p>
-          </div>
-
-          <!-- Interactive Scopes Card -->
-          <div class="scope-box">
-            <div class="scope-nav" role="tablist">
-              <button
-                class="scope-pill is-active"
-                type="button"
-                role="tab"
-                aria-selected="true"
-                data-scope="global"
-              >
-                01 Global
-              </button>
-              <button
-                class="scope-pill"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                data-scope="project"
-              >
-                02 Project
-              </button>
-              <button
-                class="scope-pill"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                data-scope="task"
-              >
-                03 Task
-              </button>
-            </div>
-
-            <div class="scope-card-body">
-              <div class="scope-info">
-                <span class="scope-badge" data-scope-badge>Applies Everywhere</span>
-                <h3 class="scope-heading" data-scope-title>Personal Operating Guardrails</h3>
-                <p class="scope-text" data-scope-desc>
-                  Stable engineering preferences, safety rules, and coding standards that apply across all repositories you work on.
-                </p>
-                <div class="scope-details-meta">
-                  <span>Scope: <strong data-scope-meta-scope>Global</strong></span>
-                  <span>Lifecycle: <strong data-scope-meta-life>Permanent</strong></span>
-                </div>
-              </div>
-
-              <div class="scope-code-preview">
-                <div class="code-tab-bar">
-                  <span data-scope-file>global-rules.md</span>
-                  <span>Markdown</span>
-                </div>
-                <pre><code data-scope-code># Operator Rules
-- Lead with the direct outcome before implementation steps.
-- Never persist credentials, tokens, or sensitive secrets.
-- Keep destructive terminal actions explicit with manual confirmation.
-- Prefer idiomatic modern standard library patterns.</code></pre>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section class="page-section text-column">
+        <h2>Local by default</h2>
+        <p>
+          UCM stores its data in SQLite on your machine and does not have an account, cloud sync,
+          analytics, or a remote service. A connected coding tool may still include selected context
+          in a request to its own model provider.
+        </p>
       </section>
 
-      <!-- Surfaces & Governance Bento Grid -->
-      <section class="section-block section-subtle" id="governance">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-kicker">Control &amp; Governance</p>
-            <h2 class="section-title">You have the final say.</h2>
-            <p class="section-subtitle">
-              Agents propose memories and adjustments as you code. You choose what applies automatically and what waits for your review.
-            </p>
-          </div>
-
-          <div class="bento-grid">
-            <div class="bento-card bento-card-wide">
-              <h3>The Review Inbox</h3>
-              <p>
-                Side-by-side diffs, risk scoring, provenance tracing, and atomic one-click approvals before context changes become durable.
-              </p>
-              <div class="bento-tag-row">
-                <span class="bento-pill">Conflict detection</span>
-                <span class="bento-pill">Atomic edits</span>
-                <span class="bento-pill">Full rollback</span>
-              </div>
-            </div>
-
-            <div class="bento-card">
-              <h3>Strict Mode</h3>
-              <p>Every non-duplicate proposal waits in your inbox. Maximum governance for regulated or unfamiliar codebases.</p>
-            </div>
-
-            <div class="bento-card bento-card-featured">
-              <div class="featured-badge">Recommended</div>
-              <h3>Balanced Mode</h3>
-              <p>Routine task notes apply automatically. Conflicting rules and global changes route to you for review.</p>
-            </div>
-
-            <div class="bento-card">
-              <h3>Fast Mode</h3>
-              <p>Session and project updates apply rapidly without blocking prompts, while global security policies remain locked.</p>
-            </div>
-          </div>
-        </div>
+      <section class="page-section text-column">
+        <h2>Current state</h2>
+        <p>
+          This is a working source MVP for macOS, not a finished desktop release. There is no signed
+          or notarized app yet. The repository includes the local daemon, CLI, MCP bridge, desktop
+          app, and setup scripts.
+        </p>
       </section>
 
-      <!-- Privacy & Local-first Architecture -->
-      <section class="section-block" id="privacy">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-kicker">Privacy &amp; Security</p>
-            <h2 class="section-title">Built for your machine only.</h2>
-            <p class="section-subtitle">
-              No cloud storage, no account registration, and no background telemetry. Everything runs on local protocols.
-            </p>
-          </div>
+      <section class="page-section text-column" id="install">
+        <h2>Try it</h2>
+        <p>You'll need macOS, Rust 1.85 or newer, and <code>jq</code>.</p>
 
-          <div class="privacy-row">
-            <div class="privacy-col">
-              <h4>Local SQLite &amp; WAL</h4>
-              <p>All records and indexes are stored in your home directory with transactional safety.</p>
-            </div>
-            <div class="privacy-col">
-              <h4>Unix Domain Socket</h4>
-              <p>Daemon and MCP communications use restricted user-only (0600) local IPC permissions.</p>
-            </div>
-            <div class="privacy-col">
-              <h4>Secret Scrubbing</h4>
-              <p>Credential patterns and API keys are rejected before reaching durable storage.</p>
-            </div>
-            <div class="privacy-col">
-              <h4>Zero Telemetry</h4>
-              <p>No analytics ping, no cloud proxy, and no external tracking dependencies.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Installation Section -->
-      <section class="section-block section-subtle" id="install">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-kicker">Quickstart</p>
-            <h2 class="section-title">Get started in seconds.</h2>
-            <p class="section-subtitle">
-              Universal Context Manager builds locally on macOS using Rust and connects seamlessly to supported harnesses.
-            </p>
-          </div>
-
-          <div class="install-box">
-            <div class="install-box-header">
-              <div class="mac-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="install-box-title">Terminal &mdash; zsh</span>
-              <button
-                class="btn-copy"
-                type="button"
-                data-copy-terminal
-                aria-label="Copy installation commands"
-              >
-                <span data-copy-label>Copy</span>
-              </button>
-            </div>
-            <pre><code id="install-snippet"><span class="c-comment"># 1. Clone repository and install local binaries</span>
-git clone https://github.com/SiluPanda/universal-context-manager.git
+        <pre><code>git clone https://github.com/SiluPanda/universal-context-manager.git
 cd universal-context-manager
 ./scripts/install-local.sh
 export PATH="$HOME/.local/bin:$PATH"
 
-<span class="c-comment"># 2. Connect repository and preview context</span>
 cd /path/to/project
-contextctl setup
+contextctl setup</code></pre>
 
-<span class="c-comment"># 3. Apply reviewed context to coding tools</span>
-contextctl setup --apply --yes</code></pre>
-            <div class="install-status" id="install-feedback" aria-live="polite"></div>
-          </div>
-
-          <div class="install-meta">
-            <span>Prerequisites: macOS, Rust 1.85+, and jq</span>
-            <a
-              href="https://github.com/SiluPanda/universal-context-manager#start-here"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="install-doc-link"
-            >
-              Read full documentation &rsaquo;
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Call to Action Banner -->
-      <section class="section-cta">
-        <div class="container cta-container">
-          <img src="assets/logo.svg" alt="UCM logo" width="56" height="56" class="cta-logo">
-          <h2 class="cta-title">Memory for your agents.<br>Control for you.</h2>
-          <p class="cta-subtitle">Open source under the Apache 2.0 License.</p>
-          <div class="cta-buttons">
-            <a
-              class="btn-apple btn-apple-primary"
-              href="https://github.com/SiluPanda/universal-context-manager"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Explore on GitHub
-            </a>
-            <a
-              class="btn-apple btn-apple-secondary"
-              href="https://github.com/SiluPanda/universal-context-manager/blob/main/docs/user-guide.md"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              User Guide
-            </a>
-          </div>
-        </div>
+        <p class="after-code">
+          Setup starts with a preview and does not import anything until you apply it. See the
+          <a href="https://github.com/SiluPanda/universal-context-manager#start-here">full install notes</a>
+          for the next step and troubleshooting.
+        </p>
       </section>
     </main>
 
-    <!-- Apple-style Minimal Footer -->
-    <footer class="footer-apple">
-      <div class="container footer-container">
-        <div class="footer-top">
-          <div class="footer-brand-text">
-            <strong>Universal Context Manager</strong> &mdash; Local-first context for AI coding tools.
-          </div>
-          <div class="footer-nav">
-            <a href="https://github.com/SiluPanda/universal-context-manager" target="_blank" rel="noopener noreferrer">Source</a>
-            <a href="https://github.com/SiluPanda/universal-context-manager/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
-            <a href="https://github.com/SiluPanda/universal-context-manager/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
-            <a href="../index.html">Silu Panda</a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <small>Copyright &copy; <span data-year>2026</span> Silu Panda. All rights reserved.</small>
-        </div>
+    <footer>
+      <div class="footer-inner">
+        <span>Universal Context Manager</span>
+        <span>
+          <a href="https://github.com/SiluPanda/universal-context-manager/blob/main/LICENSE">Apache 2.0</a>
+          · <a href="../index.html">Silu Panda</a>
+        </span>
       </div>
     </footer>
-
-    <script src="script.js" defer></script>
   </body>
 </html>

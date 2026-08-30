@@ -1,11 +1,11 @@
 {
   "name": "Universal Context Manager",
   "short_name": "UCM",
-  "description": "Local-first, human-governed context shared across AI coding tools.",
+  "description": "A local place to manage the context shared with AI coding tools.",
   "start_url": "/ucm/",
   "display": "standalone",
-  "background_color": "#0a1020",
-  "theme_color": "#0a1020",
+  "background_color": "#fbfaf7",
+  "theme_color": "#fbfaf7",
   "icons": [
     {
       "src": "assets/logo.svg",
