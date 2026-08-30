@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Universal Context Manager keeps AI coding context local, scoped, reviewable, searchable, and reversible."
+    >
+    <meta name="theme-color" content="#0a1020">
+    <meta name="color-scheme" content="dark light">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Universal Context Manager">
+    <meta
+      property="og:description"
+      content="Local-first, human-governed context shared across AI coding tools."
+    >
+    <meta
+      property="og:image"
+      content="https://silupanda.github.io/ucm/assets/desktop-library.png"
+    >
+    <meta property="og:url" content="https://silupanda.github.io/ucm/">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="canonical" href="https://silupanda.github.io/ucm/">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    >
+
+    <title>Universal Context Manager - Govern context, locally</title>
+
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="styles.css">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Universal Context Manager",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS",
+        "description": "Local-first, human-governed context shared across AI coding tools.",
+        "url": "https://silupanda.github.io/ucm/",
+        "codeRepository": "https://github.com/SiluPanda/universal-context-manager",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="UCM - Universal Context Manager home">
+        <img src="assets/logo.svg" alt="" width="38" height="38">
+        <span>UCM</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+        data-menu-toggle
+      >
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__lines" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-menu>
+        <a href="#why">Why UCM</a>
+        <a href="#product">Product</a>
+        <a href="#governance">Governance</a>
+        <a href="#privacy">Privacy</a>
+        <a
+          class="nav-github"
+          href="https://github.com/SiluPanda/universal-context-manager"
+        >
+          GitHub
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow--one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow--two" aria-hidden="true"></div>
+
+        <div class="shell hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow">
+              <span class="signal-dot"></span>
+              Local control plane for AI context
+            </p>
+
+            <h1 id="hero-title">
+              Context should be
+              <em>governed,</em>
+              not guessed.
+            </h1>
+
+            <p class="hero-lede">
+              Universal Context Manager gives your coding tools one local source of truth for
+              instructions, decisions, and durable facts - with scope, review, provenance, and
+              rollback built in.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                class="button button--primary"
+                href="https://github.com/SiluPanda/universal-context-manager"
+              >
+                View source
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="button button--ghost" href="#install">Install from source</a>
+            </div>
+
+            <dl class="hero-facts">
+              <div>
+                <dt>3</dt>
+                <dd>ordered scopes</dd>
+              </div>
+              <div>
+                <dt>1</dt>
+                <dd>human inbox</dd>
+              </div>
+              <div>
+                <dt>0</dt>
+                <dd>UCM cloud storage</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div
+            class="hero-art"
+            role="img"
+            aria-label="Global, project, and task context layers composing into effective context"
+          >
+            <div class="context-stage">
+              <div class="context-orbit" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <article class="layer-card layer-card--global">
+                <div class="layer-card__top">
+                  <span class="layer-index">01</span>
+                  <span class="layer-state">Reviewed</span>
+                </div>
+                <p>Global</p>
+                <strong>Operator guardrails</strong>
+                <span class="layer-rule"></span>
+              </article>
+
+              <article class="layer-card layer-card--project">
+                <div class="layer-card__top">
+                  <span class="layer-index">02</span>
+                  <span class="layer-state">Active</span>
+                </div>
+                <p>Project</p>
+                <strong>Architecture + workflow</strong>
+                <span class="layer-rule"></span>
+              </article>
+
+              <article class="layer-card layer-card--task">
+                <div class="layer-card__top">
+                  <span class="layer-index">03</span>
+                  <span class="layer-state">Current</span>
+                </div>
+                <p>Task</p>
+                <strong>Handoff + constraints</strong>
+                <span class="layer-rule"></span>
+              </article>
+
+              <div class="context-output">
+                <span class="output-light" aria-hidden="true"></span>
+                <div>
+                  <p>Effective context</p>
+                  <strong>Composed locally</strong>
+                </div>
+                <span class="output-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-ticker" aria-hidden="true">
+          <div>
+            <span>Scoped context</span>
+            <i></i>
+            <span>Human review</span>
+            <i></i>
+            <span>Atomic imports</span>
+            <i></i>
+            <span>Exact output</span>
+            <i></i>
+            <span>Local provenance</span>
+            <i></i>
+            <span>Restorable history</span>
+            <i></i>
+            <span>Scoped context</span>
+            <i></i>
+            <span>Human review</span>
+            <i></i>
+            <span>Atomic imports</span>
+            <i></i>
+            <span>Exact output</span>
+            <i></i>
+            <span>Local provenance</span>
+            <i></i>
+            <span>Restorable history</span>
+            <i></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="thesis section-paper" id="why" aria-labelledby="why-title">
+        <div class="shell">
+          <div class="section-intro reveal">
+            <p class="eyebrow">The missing layer</p>
+            <h2 id="why-title">
+              Your agents have context.
+              <span>You should have control.</span>
+            </h2>
+            <p>
+              Instructions are easy to scatter and hard to audit. UCM turns them into a visible,
+              governed system that works across supported coding harnesses without hiding state
+              in a hosted service.
+            </p>
+          </div>
+
+          <div class="principle-grid">
+            <article class="principle-card reveal">
+              <span class="principle-number">01</span>
+              <div class="principle-mark principle-mark--scope" aria-hidden="true"></div>
+              <h3>Scope it</h3>
+              <p>
+                Put reusable policy in Global, repository knowledge in Project, and temporary
+                handoff state in Task.
+              </p>
+              <small>Global &rarr; Project &rarr; Task</small>
+            </article>
+
+            <article class="principle-card principle-card--ink reveal">
+              <span class="principle-number">02</span>
+              <div class="principle-mark principle-mark--review" aria-hidden="true"></div>
+              <h3>Review it</h3>
+              <p>
+                Route risky, conflicting, global, or locked changes through a human inbox before
+                they become durable.
+              </p>
+              <small>Strict / Balanced / Fast</small>
+            </article>
+
+            <article class="principle-card reveal">
+              <span class="principle-number">03</span>
+              <div class="principle-mark principle-mark--explain" aria-hidden="true"></div>
+              <h3>Explain it</h3>
+              <p>
+                See the exact Markdown, source, revision, exclusions, warnings, and adapter
+                destination behind every composed result.
+              </p>
+              <small>No client-side guesswork</small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-section" id="product" aria-labelledby="product-title">
+        <div class="shell">
+          <div class="product-heading reveal">
+            <div>
+              <p class="eyebrow eyebrow--light">The desktop control room</p>
+              <h2 id="product-title">One place to see what your tools remember.</h2>
+            </div>
+            <p>
+              Browse individual entries, review proposals, inspect effective context, search
+              history, diagnose connections, and manage local data.
+            </p>
+          </div>
+
+          <div class="window-frame reveal">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <p>Universal Context Manager</p>
+              <span class="window-status">
+                <i></i>
+                Local
+              </span>
+            </div>
+            <img
+              src="assets/desktop-library.png"
+              alt="Universal Context Manager Library showing scoped entries, editable content, provenance, and revision metadata"
+              width="1440"
+              height="1000"
+              loading="lazy"
+            >
+          </div>
+
+          <p class="media-caption reveal">
+            Browser preview shown with synthetic data. The live Tauri app uses the local daemon and
+            SQLite store.
+          </p>
+
+          <div class="surface-list">
+            <article class="surface-item reveal">
+              <span>01</span>
+              <div>
+                <h3>Inbox</h3>
+                <p>Side-by-side review, provenance, risk, bulk decisions, and atomic edits.</p>
+              </div>
+            </article>
+            <article class="surface-item reveal">
+              <span>02</span>
+              <div>
+                <h3>Library</h3>
+                <p>Every Markdown or JSON entry, grouped without collapsing its identity.</p>
+              </div>
+            </article>
+            <article class="surface-item reveal">
+              <span>03</span>
+              <div>
+                <h3>Effective Context</h3>
+                <p>The backend-rendered payload, ordered exactly as the adapter receives it.</p>
+              </div>
+            </article>
+            <article class="surface-item reveal">
+              <span>04</span>
+              <div>
+                <h3>Connections</h3>
+                <p>Daemon, API, schema, MCP, adapter, spool, and permission diagnostics.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="scope-section section-paper" aria-labelledby="scope-title">
+        <div class="shell scope-layout">
+          <div class="scope-copy reveal">
+            <p class="eyebrow">A visible context stack</p>
+            <h2 id="scope-title">Know why every line is there.</h2>
+            <p>
+              Select a layer to see how UCM separates durable guidance from repository facts and
+              task handoffs.
+            </p>
+
+            <div class="scope-tabs" role="tablist" aria-label="Context scope examples">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="scope-panel"
+                data-scope-tab="global"
+              >
+                Global
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="scope-panel"
+                data-scope-tab="project"
+              >
+                Project
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="scope-panel"
+                data-scope-tab="task"
+              >
+                Task
+              </button>
+            </div>
+          </div>
+
+          <div class="scope-panel reveal" id="scope-panel" role="tabpanel" tabindex="0">
+            <div class="scope-panel__meta">
+              <span data-scope-index>01 / 03</span>
+              <span data-scope-badge>Applies everywhere</span>
+            </div>
+            <p class="scope-panel__label" data-scope-label>Global context</p>
+            <h3 data-scope-title>Personal operating guardrails</h3>
+            <p data-scope-description>
+              Stable preferences and safety rules that should follow you across connected
+              projects.
+            </p>
+            <div class="scope-code">
+              <span># Communication</span>
+              <strong data-scope-example>- Lead with the outcome.</strong>
+              <strong>- Never persist credentials.</strong>
+              <strong>- Keep destructive actions explicit.</strong>
+            </div>
+            <div class="scope-panel__footer">
+              <span>Revision 7</span>
+              <span>Reviewed by operator</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="governance-section" id="governance" aria-labelledby="governance-title">
+        <div class="shell">
+          <div class="governance-heading reveal">
+            <p class="eyebrow eyebrow--light">Governance without gridlock</p>
+            <h2 id="governance-title">Choose how much reaches the inbox.</h2>
+          </div>
+
+          <div class="mode-grid">
+            <article class="mode-card reveal">
+              <div class="mode-card__top">
+                <span>Strict</span>
+                <i>Maximum control</i>
+              </div>
+              <h3>Review every new proposal.</h3>
+              <p>
+                Best for regulated work, unfamiliar repositories, and context that must never
+                change silently.
+              </p>
+              <div class="mode-track mode-track--strict">
+                <span></span>
+              </div>
+              <small>Every non-duplicate waits</small>
+            </article>
+
+            <article class="mode-card mode-card--featured reveal">
+              <div class="mode-card__top">
+                <span>Balanced</span>
+                <i>Recommended</i>
+              </div>
+              <h3>Automate the safe, review the risky.</h3>
+              <p>
+                Safe project and task updates can apply. Global, conflicting, and locked changes
+                wait for you.
+              </p>
+              <div class="mode-track mode-track--balanced">
+                <span></span>
+              </div>
+              <small>Human attention where it matters</small>
+            </article>
+
+            <article class="mode-card reveal">
+              <div class="mode-card__top">
+                <span>Fast</span>
+                <i>High velocity</i>
+              </div>
+              <h3>Move quickly inside a project.</h3>
+              <p>
+                Project and task conflicts may apply directly. Global and locked changes still
+                remain gated.
+              </p>
+              <div class="mode-track mode-track--fast">
+                <span></span>
+              </div>
+              <small>Core boundaries stay enforced</small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="install-section" id="install" aria-labelledby="install-title">
+        <div class="shell install-layout">
+          <div class="install-copy reveal">
+            <p class="eyebrow">Source-first today</p>
+            <h2 id="install-title">From checkout to composed context.</h2>
+            <p>
+              The installer builds a coherent local binary set, refreshes supported adapters, and
+              runs setup plus diagnostics before reporting success.
+            </p>
+            <a
+              class="text-link"
+              href="https://github.com/SiluPanda/universal-context-manager#start-here"
+            >
+              Read the install guide
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <section class="terminal reveal" aria-label="Installation commands">
+            <div class="terminal-bar">
+              <div>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <p>terminal</p>
+              <button
+                class="copy-button"
+                type="button"
+                data-copy
+                aria-describedby="copy-status"
+              >
+                Copy
+              </button>
+            </div>
+            <pre><code id="install-command"><span class="terminal-muted"># Clone and install</span>
+git clone https://github.com/SiluPanda/universal-context-manager.git
+cd universal-context-manager
+./scripts/install-local.sh
+
+<span class="terminal-muted"># Connect the current repository</span>
+cd /path/to/project
+contextctl setup</code></pre>
+            <p class="copy-status" id="copy-status" aria-live="polite"></p>
+          </section>
+        </div>
+      </section>
+
+      <section class="privacy-section section-paper" id="privacy" aria-labelledby="privacy-title">
+        <div class="shell privacy-layout">
+          <div class="privacy-emblem reveal" aria-hidden="true">
+            <div class="privacy-ring privacy-ring--outer"></div>
+            <div class="privacy-ring privacy-ring--inner"></div>
+            <img src="assets/logo.svg" alt="" width="112" height="112">
+            <span class="privacy-node privacy-node--one"></span>
+            <span class="privacy-node privacy-node--two"></span>
+            <span class="privacy-node privacy-node--three"></span>
+          </div>
+
+          <div class="privacy-copy reveal">
+            <p class="eyebrow">Local-first, precisely stated</p>
+            <h2 id="privacy-title">Your store stays local. Your model boundary stays visible.</h2>
+            <p>
+              UCM stores, indexes, reviews, and revises context on your machine. An adapter may
+              still place selected effective context into a harness prompt sent to that harness's
+              configured model provider.
+            </p>
+
+            <ul class="privacy-list">
+              <li>
+                <span>01</span>
+                <div>
+                  <strong>Private local transport</strong>
+                  <p>SQLite/WAL plus a user-only Unix socket.</p>
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <strong>Secret rejection</strong>
+                  <p>Credential-shaped content is blocked before persistence.</p>
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <strong>Explicit file grants</strong>
+                  <p>Desktop file operations use canonical, one-time native-dialog grants.</p>
+                </div>
+              </li>
+              <li>
+                <span>04</span>
+                <div>
+                  <strong>No UCM cloud service</strong>
+                  <p>No hosted sync, remote listener, analytics, or model API.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta" aria-labelledby="cta-title">
+        <div class="final-grid" aria-hidden="true"></div>
+        <div class="shell final-cta__inner reveal">
+          <img src="assets/logo.svg" alt="" width="82" height="82">
+          <p class="eyebrow eyebrow--light">Open source / Apache 2.0</p>
+          <h2 id="cta-title">
+            Give your agents memory.
+            <em>Keep the last word.</em>
+          </h2>
+          <div class="hero-actions hero-actions--center">
+            <a
+              class="button button--primary"
+              href="https://github.com/SiluPanda/universal-context-manager"
+            >
+              Explore on GitHub
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              class="button button--ghost"
+              href="https://github.com/SiluPanda/universal-context-manager/blob/main/docs/user-guide.md"
+            >
+              Read the user guide
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell site-footer__inner">
+        <a class="brand" href="#top">
+          <img src="assets/logo.svg" alt="" width="34" height="34">
+          <span>Universal Context Manager</span>
+        </a>
+        <p>Local-first context for AI coding tools.</p>
+        <div class="footer-links">
+          <a href="https://github.com/SiluPanda/universal-context-manager">Source</a>
+          <a
+            href="https://github.com/SiluPanda/universal-context-manager/blob/main/SECURITY.md"
+          >
+            Security
+          </a>
+          <a
+            href="https://github.com/SiluPanda/universal-context-manager/blob/main/LICENSE"
+          >
+            License
+          </a>
+        </div>
+        <small>&copy; <span data-year></span> SiluPanda</small>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
