@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Universal Context Manager keeps AI coding context local, scoped, reviewable, searchable, and reversible."
+      content="Universal Context Manager (UCM) keeps AI coding context local, scoped, reviewable, searchable, and reversible."
     >
-    <meta name="theme-color" content="#0a1020">
-    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#090d16">
+    <meta name="color-scheme" content="dark">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Universal Context Manager">
+    <meta property="og:title" content="Universal Context Manager — Govern context, locally">
     <meta
       property="og:description"
       content="Local-first, human-governed context shared across AI coding tools."
@@ -22,6 +22,15 @@
     >
     <meta property="og:url" content="https://silupanda.github.io/ucm/">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Universal Context Manager — Govern context, locally">
+    <meta
+      name="twitter:description"
+      content="Local-first, human-governed context shared across AI coding tools."
+    >
+    <meta
+      name="twitter:image"
+      content="https://silupanda.github.io/ucm/assets/desktop-library.png"
+    >
 
     <link rel="canonical" href="https://silupanda.github.io/ucm/">
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -29,11 +38,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     >
 
-    <title>Universal Context Manager - Govern context, locally</title>
+    <title>Universal Context Manager — Govern context, locally</title>
 
     <script>
       document.documentElement.classList.add("js");
@@ -57,575 +66,670 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <!-- Navigation Header -->
     <header class="site-header" data-header>
-      <a class="brand" href="#top" aria-label="UCM - Universal Context Manager home">
-        <img src="assets/logo.svg" alt="" width="38" height="38">
-        <span>UCM</span>
-      </a>
+      <div class="header-inner">
+        <div class="header-brand-group">
+          <a class="brand" href="#top" aria-label="UCM - Universal Context Manager home">
+            <img src="assets/logo.svg" alt="" width="32" height="32">
+            <span class="brand-name">UCM</span>
+            <span class="brand-badge">v0.1</span>
+          </a>
+        </div>
 
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="site-navigation"
-        data-menu-toggle
-      >
-        <span class="menu-toggle__label">Menu</span>
-        <span class="menu-toggle__lines" aria-hidden="true"></span>
-      </button>
+        <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-menu>
+          <a href="#why">Why UCM</a>
+          <a href="#product">Product</a>
+          <a href="#scopes">Scopes</a>
+          <a href="#governance">Governance</a>
+          <a href="#install">Install</a>
+          <a href="#privacy">Privacy</a>
+          <div class="nav-divider" aria-hidden="true"></div>
+          <a class="nav-back-link" href="../index.html">
+            <span aria-hidden="true">&larr;</span>
+            Silu Panda
+          </a>
+          <a
+            class="nav-github-button"
+            href="https://github.com/SiluPanda/universal-context-manager"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub Repository"
+          >
+            <svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            <span>GitHub</span>
+            <span class="nav-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+        </nav>
 
-      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-menu>
-        <a href="#why">Why UCM</a>
-        <a href="#product">Product</a>
-        <a href="#governance">Governance</a>
-        <a href="#privacy">Privacy</a>
-        <a
-          class="nav-github"
-          href="https://github.com/SiluPanda/universal-context-manager"
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-navigation"
+          data-menu-toggle
+          aria-label="Toggle navigation menu"
         >
-          GitHub
-          <span aria-hidden="true">&nearr;</span>
-        </a>
-      </nav>
+          <span class="menu-toggle-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
     </header>
 
     <main id="main">
+      <!-- Hero Section -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-glow hero-glow--one" aria-hidden="true"></div>
-        <div class="hero-glow hero-glow--two" aria-hidden="true"></div>
+        <div class="hero-bg-glow" aria-hidden="true"></div>
+        <div class="hero-grid-pattern" aria-hidden="true"></div>
 
         <div class="shell hero-layout">
-          <div class="hero-copy">
-            <p class="eyebrow hero-eyebrow">
-              <span class="signal-dot"></span>
-              Local control plane for AI context
-            </p>
+          <div class="hero-content">
+            <div class="hero-pill">
+              <span class="status-indicator"></span>
+              <span>Local-first AI Context Control Plane</span>
+            </div>
 
             <h1 id="hero-title">
               Context should be
-              <em>governed,</em>
+              <span class="gradient-text">governed,</span>
               not guessed.
             </h1>
 
-            <p class="hero-lede">
-              Universal Context Manager gives your coding tools one local source of truth for
-              instructions, decisions, and durable facts - with scope, review, provenance, and
-              rollback built in.
+            <p class="hero-subtitle">
+              Universal Context Manager gives your AI coding tools one local source of truth for
+              instructions, decisions, and durable facts — with scopes, human review, provenance, and
+              instant rollback built in.
             </p>
 
             <div class="hero-actions">
-              <a
-                class="button button--primary"
-                href="https://github.com/SiluPanda/universal-context-manager"
-              >
-                View source
-                <span aria-hidden="true">&rarr;</span>
+              <a class="btn btn-primary" href="#install">
+                <span>Install from source</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
               </a>
-              <a class="button button--ghost" href="#install">Install from source</a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/SiluPanda/universal-context-manager"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                </svg>
+                <span>View on GitHub</span>
+              </a>
             </div>
 
-            <dl class="hero-facts">
-              <div>
-                <dt>3</dt>
-                <dd>ordered scopes</dd>
+            <!-- Quick copy command box -->
+            <div class="hero-quick-command">
+              <span class="quick-prompt">$</span>
+              <code>git clone https://github.com/SiluPanda/universal-context-manager.git</code>
+              <button
+                class="quick-copy-btn"
+                type="button"
+                data-quick-copy="git clone https://github.com/SiluPanda/universal-context-manager.git"
+                aria-label="Copy clone command"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Value Highlights Stats -->
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-value">3</span>
+                <span class="stat-label">Ordered Scopes</span>
               </div>
-              <div>
-                <dt>1</dt>
-                <dd>human inbox</dd>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-value">1</span>
+                <span class="stat-label">Human Review Inbox</span>
               </div>
-              <div>
-                <dt>0</dt>
-                <dd>UCM cloud storage</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div
-            class="hero-art"
-            role="img"
-            aria-label="Global, project, and task context layers composing into effective context"
-          >
-            <div class="context-stage">
-              <div class="context-orbit" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-
-              <article class="layer-card layer-card--global">
-                <div class="layer-card__top">
-                  <span class="layer-index">01</span>
-                  <span class="layer-state">Reviewed</span>
-                </div>
-                <p>Global</p>
-                <strong>Operator guardrails</strong>
-                <span class="layer-rule"></span>
-              </article>
-
-              <article class="layer-card layer-card--project">
-                <div class="layer-card__top">
-                  <span class="layer-index">02</span>
-                  <span class="layer-state">Active</span>
-                </div>
-                <p>Project</p>
-                <strong>Architecture + workflow</strong>
-                <span class="layer-rule"></span>
-              </article>
-
-              <article class="layer-card layer-card--task">
-                <div class="layer-card__top">
-                  <span class="layer-index">03</span>
-                  <span class="layer-state">Current</span>
-                </div>
-                <p>Task</p>
-                <strong>Handoff + constraints</strong>
-                <span class="layer-rule"></span>
-              </article>
-
-              <div class="context-output">
-                <span class="output-light" aria-hidden="true"></span>
-                <div>
-                  <p>Effective context</p>
-                  <strong>Composed locally</strong>
-                </div>
-                <span class="output-arrow" aria-hidden="true">&rarr;</span>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-value">0</span>
+                <span class="stat-label">Cloud Telemetry</span>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="hero-ticker" aria-hidden="true">
-          <div>
-            <span>Scoped context</span>
-            <i></i>
-            <span>Human review</span>
-            <i></i>
-            <span>Atomic imports</span>
-            <i></i>
-            <span>Exact output</span>
-            <i></i>
-            <span>Local provenance</span>
-            <i></i>
-            <span>Restorable history</span>
-            <i></i>
-            <span>Scoped context</span>
-            <i></i>
-            <span>Human review</span>
-            <i></i>
-            <span>Atomic imports</span>
-            <i></i>
-            <span>Exact output</span>
-            <i></i>
-            <span>Local provenance</span>
-            <i></i>
-            <span>Restorable history</span>
-            <i></i>
+          <!-- Hero Graphic: Clean Layer Composition Pipeline -->
+          <div class="hero-visual" aria-label="Visual representation of Global, Project, and Task context layers composing into effective context">
+            <div class="pipeline-card">
+              <div class="pipeline-header">
+                <span class="pipeline-title">Deterministic Context Stack</span>
+                <span class="pipeline-badge">Deterministic</span>
+              </div>
+
+              <div class="pipeline-layers">
+                <div class="pipeline-layer pipeline-layer--global">
+                  <div class="layer-meta">
+                    <span class="layer-num">01</span>
+                    <span class="layer-name">Global Scope</span>
+                    <span class="layer-tag tag-reviewed">Operator Reviewed</span>
+                  </div>
+                  <p class="layer-desc">Personal safety rules, operator guardrails, universal standards</p>
+                </div>
+
+                <div class="pipeline-arrow">&darr;</div>
+
+                <div class="pipeline-layer pipeline-layer--project">
+                  <div class="layer-meta">
+                    <span class="layer-num">02</span>
+                    <span class="layer-name">Project Scope</span>
+                    <span class="layer-tag tag-active">Active Repo</span>
+                  </div>
+                  <p class="layer-desc">Architecture conventions, build workflows, codebase decisions</p>
+                </div>
+
+                <div class="pipeline-arrow">&darr;</div>
+
+                <div class="pipeline-layer pipeline-layer--task">
+                  <div class="layer-meta">
+                    <span class="layer-num">03</span>
+                    <span class="layer-name">Task Scope</span>
+                    <span class="layer-tag tag-current">Current Session</span>
+                  </div>
+                  <p class="layer-desc">Short-lived implementation handoffs, constraints, active sprint</p>
+                </div>
+              </div>
+
+              <div class="pipeline-result">
+                <div class="result-indicator"></div>
+                <div class="result-text">
+                  <span class="result-label">Composed Effective Context</span>
+                  <span class="result-sub">Zero guesswork &bull; SQLite backed &bull; Rendered locally</span>
+                </div>
+                <span class="result-check">&check;</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="thesis section-paper" id="why" aria-labelledby="why-title">
+      <!-- Why UCM / Problem Section -->
+      <section class="section" id="why" aria-labelledby="why-title">
         <div class="shell">
-          <div class="section-intro reveal">
-            <p class="eyebrow">The missing layer</p>
-            <h2 id="why-title">
-              Your agents have context.
-              <span>You should have control.</span>
+          <div class="section-header">
+            <p class="section-eyebrow">The Missing Layer</p>
+            <h2 id="why-title" class="section-title">
+              Your agents have context.<br>
+              <span class="text-secondary">You should have control.</span>
             </h2>
-            <p>
-              Instructions are easy to scatter and hard to audit. UCM turns them into a visible,
-              governed system that works across supported coding harnesses without hiding state
-              in a hosted service.
+            <p class="section-lead">
+              Instructions easily scatter across ad-hoc markdown files, hidden IDE prompts, and opaque agent sessions.
+              UCM turns them into a structured, governed, auditable system without sending private code to a remote cloud.
             </p>
           </div>
 
-          <div class="principle-grid">
-            <article class="principle-card reveal">
-              <span class="principle-number">01</span>
-              <div class="principle-mark principle-mark--scope" aria-hidden="true"></div>
-              <h3>Scope it</h3>
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon-box">
+                <span class="feature-num">01</span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <h3>Scope &amp; Hierarchy</h3>
               <p>
-                Put reusable policy in Global, repository knowledge in Project, and temporary
-                handoff state in Task.
+                Organize instructions cleanly into Global (operator-wide), Project (repository-specific), and Task (focused session) tiers with deterministic resolution.
               </p>
-              <small>Global &rarr; Project &rarr; Task</small>
+              <div class="feature-footer">
+                <code>Global &rarr; Project &rarr; Task</code>
+              </div>
             </article>
 
-            <article class="principle-card principle-card--ink reveal">
-              <span class="principle-number">02</span>
-              <div class="principle-mark principle-mark--review" aria-hidden="true"></div>
-              <h3>Review it</h3>
+            <article class="feature-card feature-card--highlight">
+              <div class="feature-icon-box">
+                <span class="feature-num">02</span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3>Human-in-the-Loop Inbox</h3>
               <p>
-                Route risky, conflicting, global, or locked changes through a human inbox before
-                they become durable.
+                Agents propose memories and rules, but risky modifications, global alterations, and conflicting statements route through your review inbox before becoming durable.
               </p>
-              <small>Strict / Balanced / Fast</small>
+              <div class="feature-footer">
+                <code>Strict &bull; Balanced &bull; Fast</code>
+              </div>
             </article>
 
-            <article class="principle-card reveal">
-              <span class="principle-number">03</span>
-              <div class="principle-mark principle-mark--explain" aria-hidden="true"></div>
-              <h3>Explain it</h3>
+            <article class="feature-card">
+              <div class="feature-icon-box">
+                <span class="feature-num">03</span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              <h3>Explainable &amp; Reversible</h3>
               <p>
-                See the exact Markdown, source, revision, exclusions, warnings, and adapter
-                destination behind every composed result.
+                Inspect the exact compiled Markdown payload, origin file, revision number, exclusions, and adapter destination. Roll back any unwanted change with full provenance.
               </p>
-              <small>No client-side guesswork</small>
+              <div class="feature-footer">
+                <code>Full Revision History &amp; Diff</code>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="product-section" id="product" aria-labelledby="product-title">
+      <!-- Product Section / Desktop Showcase -->
+      <section class="section section-darker" id="product" aria-labelledby="product-title">
         <div class="shell">
-          <div class="product-heading reveal">
-            <div>
-              <p class="eyebrow eyebrow--light">The desktop control room</p>
-              <h2 id="product-title">One place to see what your tools remember.</h2>
-            </div>
-            <p>
-              Browse individual entries, review proposals, inspect effective context, search
-              history, diagnose connections, and manage local data.
+          <div class="section-header">
+            <p class="section-eyebrow">Desktop Control Room</p>
+            <h2 id="product-title" class="section-title">One dashboard to see what your tools remember.</h2>
+            <p class="section-lead">
+              Manage approved entries, review incoming agent proposals, inspect live effective context, search past revisions, and monitor tool daemon connections.
             </p>
           </div>
 
-          <div class="window-frame reveal">
-            <div class="window-bar">
-              <div class="window-dots" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
+          <!-- Window Preview -->
+          <div class="app-window">
+            <div class="app-window-bar">
+              <div class="window-controls" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
               </div>
-              <p>Universal Context Manager</p>
-              <span class="window-status">
-                <i></i>
-                Local
-              </span>
+              <span class="window-title">Universal Context Manager &mdash; Library</span>
+              <div class="window-status">
+                <span class="status-dot"></span>
+                <span>Local Daemon (Active)</span>
+              </div>
             </div>
-            <img
-              src="assets/desktop-library.png"
-              alt="Universal Context Manager Library showing scoped entries, editable content, provenance, and revision metadata"
-              width="1440"
-              height="1000"
-              loading="lazy"
-            >
+            <div class="app-window-body">
+              <img
+                src="assets/desktop-library.png"
+                alt="Universal Context Manager desktop app interface showing scoped entries, editable content, provenance metadata, and revision numbers"
+                width="1440"
+                height="1000"
+                loading="lazy"
+              >
+            </div>
           </div>
-
-          <p class="media-caption reveal">
-            Browser preview shown with synthetic data. The live Tauri app uses the local daemon and
-            SQLite store.
+          <p class="app-window-caption">
+            Tauri-powered native desktop application backed by a high-performance local SQLite store and Unix domain socket daemon.
           </p>
 
-          <div class="surface-list">
-            <article class="surface-item reveal">
-              <span>01</span>
+          <!-- 4 Core Surfaces Grid -->
+          <div class="surfaces-grid">
+            <div class="surface-card">
+              <span class="surface-num">01</span>
               <div>
-                <h3>Inbox</h3>
-                <p>Side-by-side review, provenance, risk, bulk decisions, and atomic edits.</p>
+                <h4>Inbox &amp; Triage</h4>
+                <p>Side-by-side proposal review, risk classification, provenance tracing, and atomic one-click approvals.</p>
               </div>
-            </article>
-            <article class="surface-item reveal">
-              <span>02</span>
+            </div>
+
+            <div class="surface-card">
+              <span class="surface-num">02</span>
               <div>
-                <h3>Library</h3>
-                <p>Every Markdown or JSON entry, grouped without collapsing its identity.</p>
+                <h4>Context Library</h4>
+                <p>Curate scoped markdown and JSON records with custom tags, lifecycle locks, and instant search.</p>
               </div>
-            </article>
-            <article class="surface-item reveal">
-              <span>03</span>
+            </div>
+
+            <div class="surface-card">
+              <span class="surface-num">03</span>
               <div>
-                <h3>Effective Context</h3>
-                <p>The backend-rendered payload, ordered exactly as the adapter receives it.</p>
+                <h4>Effective Context</h4>
+                <p>Live preview of backend-rendered payloads, token budgets, and ordering before dispatching to adapters.</p>
               </div>
-            </article>
-            <article class="surface-item reveal">
-              <span>04</span>
+            </div>
+
+            <div class="surface-card">
+              <span class="surface-num">04</span>
               <div>
-                <h3>Connections</h3>
-                <p>Daemon, API, schema, MCP, adapter, spool, and permission diagnostics.</p>
+                <h4>Diagnostics &amp; MCP</h4>
+                <p>Real-time status checks for daemon processes, MCP servers, adapters, socket permissions, and spools.</p>
               </div>
-            </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="scope-section section-paper" aria-labelledby="scope-title">
-        <div class="shell scope-layout">
-          <div class="scope-copy reveal">
-            <p class="eyebrow">A visible context stack</p>
-            <h2 id="scope-title">Know why every line is there.</h2>
-            <p>
-              Select a layer to see how UCM separates durable guidance from repository facts and
-              task handoffs.
+      <!-- Scopes Breakdown Section -->
+      <section class="section" id="scopes" aria-labelledby="scopes-title">
+        <div class="shell">
+          <div class="section-header">
+            <p class="section-eyebrow">Structured Hierarchy</p>
+            <h2 id="scopes-title" class="section-title">Know why every line exists.</h2>
+            <p class="section-lead">
+              UCM replaces unmaintainable monolithic prompt dumps with structured, ordered scopes that compose cleanly.
             </p>
+          </div>
 
-            <div class="scope-tabs" role="tablist" aria-label="Context scope examples">
+          <div class="scope-viewer">
+            <!-- Tabs -->
+            <div class="scope-tabs-nav" role="tablist" aria-label="Context scopes">
               <button
+                class="scope-tab is-active"
                 type="button"
                 role="tab"
                 aria-selected="true"
-                aria-controls="scope-panel"
+                aria-controls="scope-details"
                 data-scope-tab="global"
               >
-                Global
+                Global Scope
               </button>
               <button
+                class="scope-tab"
                 type="button"
                 role="tab"
                 aria-selected="false"
-                aria-controls="scope-panel"
+                aria-controls="scope-details"
                 data-scope-tab="project"
               >
-                Project
+                Project Scope
               </button>
               <button
+                class="scope-tab"
                 type="button"
                 role="tab"
                 aria-selected="false"
-                aria-controls="scope-panel"
+                aria-controls="scope-details"
                 data-scope-tab="task"
               >
-                Task
+                Task Scope
               </button>
             </div>
-          </div>
 
-          <div class="scope-panel reveal" id="scope-panel" role="tabpanel" tabindex="0">
-            <div class="scope-panel__meta">
-              <span data-scope-index>01 / 03</span>
-              <span data-scope-badge>Applies everywhere</span>
-            </div>
-            <p class="scope-panel__label" data-scope-label>Global context</p>
-            <h3 data-scope-title>Personal operating guardrails</h3>
-            <p data-scope-description>
-              Stable preferences and safety rules that should follow you across connected
-              projects.
-            </p>
-            <div class="scope-code">
-              <span># Communication</span>
-              <strong data-scope-example>- Lead with the outcome.</strong>
-              <strong>- Never persist credentials.</strong>
-              <strong>- Keep destructive actions explicit.</strong>
-            </div>
-            <div class="scope-panel__footer">
-              <span>Revision 7</span>
-              <span>Reviewed by operator</span>
+            <!-- Panel Content -->
+            <div class="scope-display" id="scope-details" role="tabpanel">
+              <div class="scope-display-header">
+                <div class="scope-tag-group">
+                  <span class="scope-index-pill" data-scope-index>01 / 03</span>
+                  <span class="scope-badge-pill" data-scope-badge>Applies Everywhere</span>
+                </div>
+                <span class="scope-label" data-scope-label>Global Context</span>
+              </div>
+
+              <h3 class="scope-title" data-scope-title>Personal Operating Guardrails</h3>
+              <p class="scope-desc" data-scope-description>
+                Stable preferences, security rules, and engineering standards that follow you across all connected repositories.
+              </p>
+
+              <div class="scope-code-block">
+                <div class="code-header">
+                  <span class="code-file" data-scope-filename>global-rules.md</span>
+                  <span class="code-lang">Markdown</span>
+                </div>
+                <pre><code data-scope-code># Operator Rules
+- Lead with the direct outcome before implementation steps.
+- Never persist credentials, tokens, or sensitive secrets.
+- Keep destructive terminal actions explicit with manual confirmation.
+- Prefer idiomatic modern standard library patterns.</code></pre>
+              </div>
+
+              <div class="scope-meta-footer">
+                <span>Provenance: <strong data-scope-provenance>Operator Manual Entry</strong></span>
+                <span>Lifecycle: <strong data-scope-lifecycle>Permanent &bull; Locked</strong></span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="governance-section" id="governance" aria-labelledby="governance-title">
+      <!-- Governance Modes -->
+      <section class="section section-darker" id="governance" aria-labelledby="governance-title">
         <div class="shell">
-          <div class="governance-heading reveal">
-            <p class="eyebrow eyebrow--light">Governance without gridlock</p>
-            <h2 id="governance-title">Choose how much reaches the inbox.</h2>
+          <div class="section-header">
+            <p class="section-eyebrow">Flexible Automation</p>
+            <h2 id="governance-title" class="section-title">Governance without gridlock.</h2>
+            <p class="section-lead">
+              Tune your workflow depending on how autonomously you want AI agents to propose and persist context.
+            </p>
           </div>
 
-          <div class="mode-grid">
-            <article class="mode-card reveal">
-              <div class="mode-card__top">
-                <span>Strict</span>
-                <i>Maximum control</i>
+          <div class="modes-grid">
+            <div class="mode-box">
+              <div class="mode-badge-wrap">
+                <span class="mode-tag">Strict</span>
+                <span class="mode-sub">Max Security</span>
               </div>
-              <h3>Review every new proposal.</h3>
+              <h3>Review Every Proposal</h3>
               <p>
-                Best for regulated work, unfamiliar repositories, and context that must never
-                change silently.
+                Every proposed memory or rule modification waits in the human inbox. Perfect for compliance-heavy environments and unfamiliar codebases.
               </p>
-              <div class="mode-track mode-track--strict">
-                <span></span>
+              <div class="mode-meter">
+                <div class="meter-bar meter-strict"></div>
               </div>
-              <small>Every non-duplicate waits</small>
-            </article>
+              <span class="mode-note">100% human gated</span>
+            </div>
 
-            <article class="mode-card mode-card--featured reveal">
-              <div class="mode-card__top">
-                <span>Balanced</span>
-                <i>Recommended</i>
+            <div class="mode-box mode-box--featured">
+              <div class="mode-featured-flag">Recommended</div>
+              <div class="mode-badge-wrap">
+                <span class="mode-tag mode-tag--featured">Balanced</span>
+                <span class="mode-sub">Optimal Flow</span>
               </div>
-              <h3>Automate the safe, review the risky.</h3>
+              <h3>Automate the Safe, Review the Risky</h3>
               <p>
-                Safe project and task updates can apply. Global, conflicting, and locked changes
-                wait for you.
+                Routine task notes and safe project context apply automatically. Conflicting rules, global edits, and sensitive scopes wait for your approval.
               </p>
-              <div class="mode-track mode-track--balanced">
-                <span></span>
+              <div class="mode-meter">
+                <div class="meter-bar meter-balanced"></div>
               </div>
-              <small>Human attention where it matters</small>
-            </article>
+              <span class="mode-note">Human review where it matters most</span>
+            </div>
 
-            <article class="mode-card reveal">
-              <div class="mode-card__top">
-                <span>Fast</span>
-                <i>High velocity</i>
+            <div class="mode-box">
+              <div class="mode-badge-wrap">
+                <span class="mode-tag">Fast</span>
+                <span class="mode-sub">High Velocity</span>
               </div>
-              <h3>Move quickly inside a project.</h3>
+              <h3>Continuous Agent Flow</h3>
               <p>
-                Project and task conflicts may apply directly. Global and locked changes still
-                remain gated.
+                Session and project updates apply rapidly without blocking prompts. Global policies and protected locked entries remain strictly guarded.
               </p>
-              <div class="mode-track mode-track--fast">
-                <span></span>
+              <div class="mode-meter">
+                <div class="meter-bar meter-fast"></div>
               </div>
-              <small>Core boundaries stay enforced</small>
-            </article>
+              <span class="mode-note">Core security invariants preserved</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="install-section" id="install" aria-labelledby="install-title">
+      <!-- Install & Getting Started -->
+      <section class="section" id="install" aria-labelledby="install-title">
         <div class="shell install-layout">
-          <div class="install-copy reveal">
-            <p class="eyebrow">Source-first today</p>
-            <h2 id="install-title">From checkout to composed context.</h2>
-            <p>
-              The installer builds a coherent local binary set, refreshes supported adapters, and
-              runs setup plus diagnostics before reporting success.
+          <div class="install-text">
+            <p class="section-eyebrow">Source-First MVP</p>
+            <h2 id="install-title" class="section-title">From checkout to composed context in seconds.</h2>
+            <p class="section-lead">
+              The automated installer builds the local Rust binaries (<code>contextd</code>, <code>contextctl</code>, <code>context-mcp</code>), initializes the secure runtime, and runs diagnostics.
             </p>
-            <a
-              class="text-link"
-              href="https://github.com/SiluPanda/universal-context-manager#start-here"
-            >
-              Read the install guide
-              <span aria-hidden="true">&rarr;</span>
-            </a>
+            <div class="install-links">
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/SiluPanda/universal-context-manager#start-here"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Read Full Install Guide</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <div class="install-prereqs">
+              <span class="prereqs-title">Prerequisites:</span>
+              <span class="prereqs-tag">macOS</span>
+              <span class="prereqs-tag">Rust 1.85+</span>
+              <span class="prereqs-tag">jq</span>
+            </div>
           </div>
 
-          <section class="terminal reveal" aria-label="Installation commands">
-            <div class="terminal-bar">
-              <div>
-                <span></span>
-                <span></span>
-                <span></span>
+          <div class="terminal-card">
+            <div class="terminal-card-header">
+              <div class="window-controls" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
               </div>
-              <p>terminal</p>
+              <span class="terminal-tab-title">install &bull; zsh</span>
               <button
-                class="copy-button"
+                class="copy-btn"
                 type="button"
                 data-copy
-                aria-describedby="copy-status"
+                aria-describedby="copy-feedback"
               >
-                Copy
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span data-copy-text>Copy</span>
               </button>
             </div>
-            <pre><code id="install-command"><span class="terminal-muted"># Clone and install</span>
+            <pre class="terminal-code"><code id="install-command"><span class="code-comment"># 1. Clone the repository and build local binaries</span>
 git clone https://github.com/SiluPanda/universal-context-manager.git
 cd universal-context-manager
 ./scripts/install-local.sh
+export PATH="$HOME/.local/bin:$PATH"
 
-<span class="terminal-muted"># Connect the current repository</span>
-cd /path/to/project
-contextctl setup</code></pre>
-            <p class="copy-status" id="copy-status" aria-live="polite"></p>
-          </section>
+<span class="code-comment"># 2. In any project repository you want UCM to manage</span>
+cd /path/to/your/project
+contextctl setup
+
+<span class="code-comment"># 3. Apply reviewed configuration to coding harness</span>
+contextctl setup --apply --yes</code></pre>
+            <div class="terminal-feedback" id="copy-feedback" aria-live="polite"></div>
+          </div>
         </div>
       </section>
 
-      <section class="privacy-section section-paper" id="privacy" aria-labelledby="privacy-title">
-        <div class="shell privacy-layout">
-          <div class="privacy-emblem reveal" aria-hidden="true">
-            <div class="privacy-ring privacy-ring--outer"></div>
-            <div class="privacy-ring privacy-ring--inner"></div>
-            <img src="assets/logo.svg" alt="" width="112" height="112">
-            <span class="privacy-node privacy-node--one"></span>
-            <span class="privacy-node privacy-node--two"></span>
-            <span class="privacy-node privacy-node--three"></span>
-          </div>
-
-          <div class="privacy-copy reveal">
-            <p class="eyebrow">Local-first, precisely stated</p>
-            <h2 id="privacy-title">Your store stays local. Your model boundary stays visible.</h2>
-            <p>
-              UCM stores, indexes, reviews, and revises context on your machine. An adapter may
-              still place selected effective context into a harness prompt sent to that harness's
-              configured model provider.
+      <!-- Privacy & Local Security -->
+      <section class="section section-darker" id="privacy" aria-labelledby="privacy-title">
+        <div class="shell">
+          <div class="section-header">
+            <p class="section-eyebrow">Local-First Architecture</p>
+            <h2 id="privacy-title" class="section-title">Your data stays local. Your model boundary stays explicit.</h2>
+            <p class="section-lead">
+              UCM stores, indexes, validates, and renders all context completely on your local machine. No external servers or telemetry.
             </p>
+          </div>
 
-            <ul class="privacy-list">
-              <li>
-                <span>01</span>
-                <div>
-                  <strong>Private local transport</strong>
-                  <p>SQLite/WAL plus a user-only Unix socket.</p>
-                </div>
-              </li>
-              <li>
-                <span>02</span>
-                <div>
-                  <strong>Secret rejection</strong>
-                  <p>Credential-shaped content is blocked before persistence.</p>
-                </div>
-              </li>
-              <li>
-                <span>03</span>
-                <div>
-                  <strong>Explicit file grants</strong>
-                  <p>Desktop file operations use canonical, one-time native-dialog grants.</p>
-                </div>
-              </li>
-              <li>
-                <span>04</span>
-                <div>
-                  <strong>No UCM cloud service</strong>
-                  <p>No hosted sync, remote listener, analytics, or model API.</p>
-                </div>
-              </li>
-            </ul>
+          <div class="privacy-grid">
+            <div class="privacy-card">
+              <div class="privacy-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <h4>Local SQLite with WAL</h4>
+              <p>Everything is written directly to your private local directory (<code>~/.local/share/ucm</code>) with transactional write-ahead logging.</p>
+            </div>
+
+            <div class="privacy-card">
+              <div class="privacy-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <h4>Strict Unix Domain Socket</h4>
+              <p>Communication between CLI, desktop GUI, and MCP server runs over a user-permissioned (<code>0600</code>) Unix socket.</p>
+            </div>
+
+            <div class="privacy-card">
+              <div class="privacy-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <h4>Automatic Secret Rejection</h4>
+              <p>Credential-shaped patterns, private keys, and API tokens are actively rejected before reaching durable storage.</p>
+            </div>
+
+            <div class="privacy-card">
+              <div class="privacy-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                </svg>
+              </div>
+              <h4>Zero Cloud Telemetry</h4>
+              <p>No hosted sync server, no background analytics, no telemetry beacon, and no hidden cloud proxy dependencies.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="final-cta" aria-labelledby="cta-title">
-        <div class="final-grid" aria-hidden="true"></div>
-        <div class="shell final-cta__inner reveal">
-          <img src="assets/logo.svg" alt="" width="82" height="82">
-          <p class="eyebrow eyebrow--light">Open source / Apache 2.0</p>
-          <h2 id="cta-title">
-            Give your agents memory.
-            <em>Keep the last word.</em>
+      <!-- Bottom Call To Action -->
+      <section class="section cta-section" aria-labelledby="cta-title">
+        <div class="cta-glow" aria-hidden="true"></div>
+        <div class="shell cta-inner">
+          <img src="assets/logo.svg" alt="UCM Logo" width="64" height="64" class="cta-logo">
+          <p class="section-eyebrow">Open Source &bull; Apache 2.0</p>
+          <h2 id="cta-title" class="cta-title">
+            Give your agents memory.<br>
+            <span class="gradient-text">Keep the last word.</span>
           </h2>
-          <div class="hero-actions hero-actions--center">
+          <p class="cta-lead">
+            Take control of your AI coding context today. Free, open source, and built for developer autonomy.
+          </p>
+          <div class="cta-actions">
             <a
-              class="button button--primary"
+              class="btn btn-primary btn-lg"
               href="https://github.com/SiluPanda/universal-context-manager"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Explore on GitHub
-              <span aria-hidden="true">&rarr;</span>
+              <svg class="icon-github" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+              <span>Explore on GitHub</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
             </a>
             <a
-              class="button button--ghost"
+              class="btn btn-secondary btn-lg"
               href="https://github.com/SiluPanda/universal-context-manager/blob/main/docs/user-guide.md"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Read the user guide
+              <span>Read Documentation</span>
             </a>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- Footer -->
     <footer class="site-footer">
-      <div class="shell site-footer__inner">
-        <a class="brand" href="#top">
-          <img src="assets/logo.svg" alt="" width="34" height="34">
-          <span>Universal Context Manager</span>
-        </a>
-        <p>Local-first context for AI coding tools.</p>
-        <div class="footer-links">
-          <a href="https://github.com/SiluPanda/universal-context-manager">Source</a>
-          <a
-            href="https://github.com/SiluPanda/universal-context-manager/blob/main/SECURITY.md"
-          >
-            Security
+      <div class="shell footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <img src="assets/logo.svg" alt="" width="26" height="26">
+            <span>Universal Context Manager</span>
           </a>
-          <a
-            href="https://github.com/SiluPanda/universal-context-manager/blob/main/LICENSE"
-          >
-            License
-          </a>
+          <p class="footer-tagline">Local-first context control plane for AI coding tools.</p>
         </div>
-        <small>&copy; <span data-year></span> SiluPanda</small>
+
+        <div class="footer-links-group">
+          <a href="https://github.com/SiluPanda/universal-context-manager" target="_blank" rel="noopener noreferrer">Source Code</a>
+          <a href="https://github.com/SiluPanda/universal-context-manager/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
+          <a href="https://github.com/SiluPanda/universal-context-manager/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 License</a>
+          <a href="../index.html">Silu Panda Portfolio</a>
+        </div>
+
+        <div class="footer-copyright">
+          <small>&copy; <span data-year>2026</span> Silu Panda. All rights reserved.</small>
+        </div>
       </div>
     </footer>
 
