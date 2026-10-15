@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MCP Payload Audit — Silu Panda</title>
+    <meta name="description" content="An offline Python CLI that explains large MCP tool results: byte sizes, duplicated data, and fixture budgets for CI. No server or API keys required.">
+    <meta name="theme-color" content="#fbfaf7">
+    <link rel="canonical" href="https://silupanda.github.io/mcp-payload-audit/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MCP Payload Audit">
+    <meta property="og:description" content="Find what makes a saved MCP tool result large—without changing it.">
+    <meta property="og:url" content="https://silupanda.github.io/mcp-payload-audit/">
+    <meta property="og:image" content="https://silupanda.github.io/mcp-payload-audit/assets/workflow-preview.png">
+    <meta property="og:image:alt" content="Pastel workflow diagram showing saved MCP results, offline analysis, reports, and optional byte budgets.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MCP Payload Audit",
+        "softwareVersion": "0.1.0",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows",
+        "runtimePlatform": "Python 3.11 or newer",
+        "description": "Offline byte budgets and duplication diagnostics for saved MCP tool results.",
+        "url": "https://silupanda.github.io/mcp-payload-audit/",
+        "codeRepository": "https://github.com/SiluPanda/mcp-payload-audit",
+        "license": "https://github.com/SiluPanda/mcp-payload-audit/blob/main/LICENSE",
+        "author": {"@type": "Person", "name": "Silu Panda"}
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="home-link" href="../">Silu Panda</a>
+        <nav aria-label="Project navigation">
+          <a href="#workflow">Workflow</a>
+          <a href="#install">Install</a>
+          <a href="https://github.com/SiluPanda/mcp-payload-audit">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero text-column" aria-labelledby="project-title">
+        <p class="eyebrow">Open source · Developer tooling</p>
+        <h1 id="project-title">MCP Payload Audit</h1>
+        <p class="lead">Find what makes your MCP tool results large—without changing them.</p>
+        <p>
+          A small Python CLI that reads saved <code>tools/call</code> responses,
+          measures their size, and points to repeated data and large fields.
+          Run it locally or put a byte budget in CI. No live server required.
+        </p>
+        <div class="hero-links">
+          <a class="primary-link" href="#install">Try the CLI</a>
+          <a href="https://github.com/SiluPanda/mcp-payload-audit">View the repository <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="project-facts" aria-label="Project facts">
+          <li>Python 3.11+</li>
+          <li>Zero runtime dependencies</li>
+          <li><a href="https://github.com/SiluPanda/mcp-payload-audit/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </section>
+
+      <section class="workflow-section" id="workflow" aria-labelledby="workflow-title">
+        <div class="text-column section-intro">
+          <p class="eyebrow">How it works</p>
+          <h2 id="workflow-title">Saved JSON in. A useful breakdown out.</h2>
+          <p>
+            Audit one result, or compare a baseline with a candidate. Both paths
+            produce a text or JSON report; size and growth limits are opt-in.
+          </p>
+        </div>
+        <figure class="diagram">
+          <a class="diagram-link" href="assets/workflow.svg" target="_blank" rel="noopener" aria-label="Open the MCP payload audit workflow diagram at full size in a new tab">
+            <img src="assets/workflow.svg" width="1200" height="770" alt="Audit one saved result or compare before and after. Analyze compact UTF-8 bytes, text and structured mirrors, repeated structured subtrees, and largest encoded leaf values. Output text or JSON and optionally check budgets. No tool or model calls; no rewriting; bytes are not tokens.">
+          </a>
+          <figcaption>
+            <a href="assets/workflow.svg" target="_blank" rel="noopener">Open full-size diagram <span aria-hidden="true">↗</span></a>
+            <span aria-hidden="true"> · </span>
+            <a href="assets/workflow.excalidraw" download>Download editable Excalidraw</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="page-section text-column" aria-labelledby="findings-title">
+        <h2 id="findings-title">Four things the report makes visible</h2>
+        <dl class="findings">
+          <div>
+            <dt><span class="number">01</span> Response size</dt>
+            <dd>Compact UTF-8 bytes, separate from the original file’s formatting and JSON-RPC envelope.</dd>
+          </div>
+          <div>
+            <dt><span class="number">02</span> Text / structured mirrors</dt>
+            <dd>Whole JSON values repeated in both text blocks and <code>structuredContent</code>.</dd>
+          </div>
+          <div>
+            <dt><span class="number">03</span> Repeated subtrees</dt>
+            <dd>Repeated objects and arrays inside structured content, including copied rows or evidence.</dd>
+          </div>
+          <div>
+            <dt><span class="number">04</span> Large leaf values</dt>
+            <dd>Encoded value sizes with JSON Pointer paths, so you can find the fields worth inspecting.</dd>
+          </div>
+        </dl>
+        <aside class="note">
+          <strong>A duplicate is not automatically a bug.</strong>
+          Text fallbacks can be necessary for client compatibility. Findings are
+          informational; the tool never removes content or rewrites a response.
+        </aside>
+      </section>
+
+      <section class="page-section text-column" id="example" aria-labelledby="example-title">
+        <div class="section-heading">
+          <h2 id="example-title">A small example</h2>
+          <span class="subtle-label">Synthetic fixture</span>
+        </div>
+        <p>
+          The repository includes a deliberately repetitive result. Its rows appear
+          again inside an evidence object, and a text block mirrors the structured data.
+        </p>
+        <div class="code-block">
+          <div class="code-header"><span>Command</span><button type="button" data-copy="audit-code" hidden aria-label="Copy the example audit command">Copy</button></div>
+          <pre tabindex="0" aria-label="Example audit command"><code id="audit-code">mcp-payload-audit audit examples/mirrored.json --top 3</code></pre>
+        </div>
+        <div class="report-block">
+          <div class="report-header"><span>Abbreviated output</span><span class="local-label">Read-only</span></div>
+          <pre tabindex="0" aria-label="Abbreviated output from the included synthetic fixture"><code>Compact result: <strong>4,879 bytes</strong>
+Text/structured mirrors: <strong>1</strong> (informational)
+Repeated structured subtrees: <strong>3</strong>
+
+2 occurrences × 907 value bytes:
+  /structuredContent/evidence/normalized_result
+  /structuredContent/rows
+
+Largest encoded leaf value:
+  /content/0/text — 2,922 bytes</code></pre>
+        </div>
+        <p class="small">
+          These are measurements of the included
+          <a href="https://github.com/SiluPanda/mcp-payload-audit/blob/main/examples/mirrored.json">synthetic fixture</a>,
+          not a production benchmark. Duplicate groups may overlap; adding their
+          sizes would double-count data. Bytes are not tokens or promised savings.
+        </p>
+      </section>
+
+      <section class="page-section text-column" id="install" aria-labelledby="install-title">
+        <p class="eyebrow">Get started</p>
+        <h2 id="install-title">Try it with a saved result</h2>
+        <p>
+          You’ll need Python 3.11 or newer and Git. Version 0.1.0 is an early-stage
+          source release; it is not published to PyPI yet.
+        </p>
+        <div class="code-block">
+          <div class="code-header"><span>Install · macOS / Linux</span><button type="button" data-copy="install-code" hidden aria-label="Copy macOS and Linux installation commands">Copy</button></div>
+          <pre tabindex="0" aria-label="Source installation commands"><code id="install-code">git clone https://github.com/SiluPanda/mcp-payload-audit.git
+cd mcp-payload-audit
+python -m venv .venv
+
+source .venv/bin/activate
+python -m pip install .
+mcp-payload-audit audit examples/mirrored.json</code></pre>
+        </div>
+        <p class="small">
+          If your Python executable
+          is named <code>python3</code>, use that when creating the environment.
+          No API key, model download, or MCP server setup is needed.
+        </p>
+        <details>
+          <summary>Install on Windows (PowerShell)</summary>
+          <div class="code-block">
+            <div class="code-header"><span>Install · Windows</span><button type="button" data-copy="windows-code" hidden aria-label="Copy Windows PowerShell installation commands">Copy</button></div>
+            <pre tabindex="0" aria-label="Windows PowerShell installation commands"><code id="windows-code">git clone https://github.com/SiluPanda/mcp-payload-audit.git
+cd mcp-payload-audit
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\mcp-payload-audit.exe audit examples/mirrored.json</code></pre>
+          </div>
+          <p class="small">No activation script is needed. Use <code>.\.venv\Scripts\mcp-payload-audit.exe</code> in place of <code>mcp-payload-audit</code> in the other examples.</p>
+        </details>
+        <div class="code-block">
+          <div class="code-header"><span>Machine-readable output</span><button type="button" data-copy="json-code" hidden aria-label="Copy the JSON report command">Copy</button></div>
+          <pre tabindex="0" aria-label="JSON report command"><code id="json-code">mcp-payload-audit audit examples/mirrored.json --format json</code></pre>
+        </div>
+        <details>
+          <summary>Use the Python API instead</summary>
+          <pre tabindex="0" aria-label="Python library usage"><code>from mcp_payload_audit import analyze_result, loads_document
+
+result = loads_document('{"content": [{"type": "text", "text": "hello"}]}')
+report = analyze_result(result)
+assert report["compact_result_bytes"] &lt;= 65536</code></pre>
+        </details>
+        <p id="copy-status" class="copy-status small" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="page-section text-column" id="budgets" aria-labelledby="budgets-title">
+        <h2 id="budgets-title">Make unexpected growth a CI failure</h2>
+        <p>
+          Set an absolute byte ceiling, or compare two results from the same
+          representative workload. Both checks use compact result bytes—not file size.
+        </p>
+        <div class="code-block">
+          <div class="code-header"><span>Budget examples</span><button type="button" data-copy="budget-code" hidden aria-label="Copy the budget examples">Copy</button></div>
+          <pre tabindex="0" aria-label="Absolute and growth budget commands"><code id="budget-code"># This included fixture passes a 64 KiB ceiling.
+mcp-payload-audit audit examples/mirrored.json --max-bytes 65536
+
+# This comparison deliberately exits 1: the candidate grew.
+mcp-payload-audit compare examples/lean.json examples/mirrored.json --max-growth-percent 10 --max-bytes 65536</code></pre>
+        </div>
+        <p class="small">
+          Replace these synthetic fixtures with your own sanitized captures. Keep
+          workloads comparable and review baseline updates. The tool does not
+          capture responses or assert that a smaller result is semantically complete.
+        </p>
+        <table class="exit-codes">
+          <caption>CLI exit codes</caption>
+          <thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>0</code></th><td>Configured budgets passed, or none were configured.</td></tr>
+            <tr><th scope="row"><code>1</code></th><td>A size or growth budget was exceeded.</td></tr>
+            <tr><th scope="row"><code>2</code></th><td>Invalid input or arguments, or an I/O error.</td></tr>
+          </tbody>
+        </table>
+        <p class="small">
+          A size-budget pass does not prove the tool succeeded. A result with
+          <code>isError: true</code> can still fit the budget; check behavior separately.
+        </p>
+      </section>
+
+      <section class="page-section text-column" aria-labelledby="limits-title">
+        <h2 id="limits-title">Small scope, explicit limits</h2>
+        <ul class="plain-list">
+          <li><strong>Saved results only.</strong> One raw <code>CallToolResult</code> or a successful JSON-RPC response per input. No JSONL, live connections, or <code>tools/list</code> schemas.</li>
+          <li><strong>Local and read-only.</strong> No network calls, telemetry, or tool execution. No truncation, compression, or automatic fixes.</li>
+          <li><strong>Not a redaction tool.</strong> Reports omit payload values, but filenames and property names can contain sensitive data. Review fixtures and reports before sharing.</li>
+          <li><strong>Not a token meter.</strong> Client projection and prompt caching vary. Serialized bytes do not tell you model context occupancy or provider charges.</li>
+        </ul>
+        <p class="small">
+          The CLI accepts inputs up to 16 MiB, with depth, node-count, and expanded-path
+          limits. Numeric comparisons use Python’s parsed representations, not
+          arbitrary-precision decimals. See the
+          <a href="https://github.com/SiluPanda/mcp-payload-audit/blob/main/docs/measurement.md">measurement contract</a>
+          for the full definitions and edge cases.
+        </p>
+      </section>
+
+      <section class="page-section text-column resources" aria-labelledby="resources-title">
+        <h2 id="resources-title">Code, docs, and the drawing</h2>
+        <div class="resource-links">
+          <a href="https://github.com/SiluPanda/mcp-payload-audit">Source repository <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/SiluPanda/mcp-payload-audit/blob/main/docs/measurement.md">Measurement contract <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/SiluPanda/mcp-payload-audit/blob/main/SECURITY.md">Security notes <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/SiluPanda/mcp-payload-audit/blob/main/CONTRIBUTING.md">Contributing <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/SiluPanda/mcp-payload-audit/actions/workflows/ci.yml">Tests and builds <span aria-hidden="true">↗</span></a>
+          <a href="assets/workflow.excalidraw" download>Editable Excalidraw ↓</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-inner">
+        <span>MCP Payload Audit · by <a href="../">Silu Panda</a></span>
+        <span><a href="https://github.com/SiluPanda/mcp-payload-audit/blob/main/LICENSE">MIT license</a> · <a href="assets/Virgil-LICENSE.txt">Diagram font license</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
