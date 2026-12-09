@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Silu Panda</title>
+  <meta name="description" content="Silu Panda — AI/ML Infrastructure Engineer &amp; Independent Researcher. Research in LLM evaluation and auditing, upstream open-source AI infrastructure, publications, and talks.">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -16,25 +17,53 @@
     }
 
     .container {
-      max-width: 600px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 80px 24px;
+      padding: 72px 24px 80px;
+    }
+
+    header {
+      margin-bottom: 44px;
     }
 
     h1 {
       font-size: 28px;
       font-weight: 600;
+      letter-spacing: -0.02em;
       margin-bottom: 4px;
     }
 
     .tagline {
       color: #666;
       font-size: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 16px;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .top-nav a {
+      color: #1a1a1a;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 1px;
+    }
+
+    .top-nav a:hover {
+      border-bottom-color: #1a1a1a;
     }
 
     .section {
-      margin-bottom: 36px;
+      margin-bottom: 40px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
     }
 
     .section-title {
@@ -43,158 +72,337 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: #999;
+      margin-bottom: 14px;
+    }
+
+    a {
+      color: #1a1a1a;
+      text-decoration: none;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 1px;
+    }
+
+    a:hover {
+      border-bottom-color: #1a1a1a;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f5f5f7;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #1a1a1a;
+    }
+
+    .item {
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-title {
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .item-meta {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .item-links {
+      margin-top: 3px;
+      font-size: 14px;
+      color: #999;
+    }
+
+    .item-links a {
+      font-weight: 500;
+    }
+
+    .item-desc {
+      margin-top: 4px;
+      color: #555;
+      font-size: 14.5px;
+    }
+
+    .oss-item {
+      margin-bottom: 14px;
+      font-size: 15px;
+      color: #555;
+    }
+
+    .oss-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .oss-item strong {
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .oss-item a {
+      font-weight: 500;
+    }
+
+    .pub-item {
       margin-bottom: 12px;
+      font-size: 15px;
+      color: #555;
+    }
+
+    .pub-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .pub-item strong {
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .pub-item a {
+      font-weight: 400;
+    }
+
+    .talk-item {
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .talk-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .talk-header {
+      color: #555;
+    }
+
+    .talk-header strong {
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .talk-title {
+      margin-top: 2px;
+      color: #555;
+      font-size: 14.5px;
     }
 
     .entry {
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
     }
 
     .entry-role {
-      font-size: 15px;
       font-weight: 500;
+      color: #1a1a1a;
     }
 
     .entry-org {
       color: #555;
-      font-size: 15px;
     }
 
-    .bio {
-      font-size: 15px;
-      color: #444;
-    }
-
-    .project {
-      margin-bottom: 10px;
-      font-size: 15px;
-    }
-
-    .project a {
-      color: #1a1a1a;
-      font-weight: 500;
-      text-decoration: none;
-      border-bottom: 1px solid #ccc;
-      padding-bottom: 1px;
-    }
-
-    .project a:hover {
-      border-bottom-color: #1a1a1a;
-    }
-
-    .project .desc {
-      color: #555;
-    }
-
-    .links a {
-      color: #1a1a1a;
-      text-decoration: none;
-      font-size: 15px;
-      margin-right: 20px;
-    }
-
-    .links a:hover {
+    .entry-sub {
+      margin-top: 2px;
+      font-size: 14px;
       color: #666;
     }
 
-    .nav {
-      margin-bottom: 40px;
+    .entry-sub a {
+      color: #555;
+      border-bottom-color: #d4d4d4;
     }
 
-    .nav a {
+    .entry-sub a:hover {
       color: #1a1a1a;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 500;
-      border-bottom: 1px solid #ccc;
-      padding-bottom: 1px;
+      border-bottom-color: #1a1a1a;
     }
 
-    .nav a:hover {
-      border-bottom-color: #1a1a1a;
+    .sep {
+      color: #999;
+      margin: 0 4px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 48px 20px 64px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Silu Panda</h1>
-    <p class="tagline">Software Engineer</p>
+    <header>
+      <h1>Silu Panda</h1>
+      <p class="tagline">AI/ML Infrastructure Engineer &amp; Independent Researcher</p>
+      <nav class="top-nav" aria-label="Primary links">
+        <a href="https://scholar.google.com/citations?user=Qztoty0AAAAJ">Google Scholar</a>
+        <a href="https://github.com/SiluPanda">GitHub</a>
+        <a href="https://silupanda.github.io/blog">Blog</a>
+        <a href="https://www.linkedin.com/in/silu-panda-968a41106/">LinkedIn</a>
+        <a href="mailto:pandasilu428@gmail.com">Email</a>
+      </nav>
+    </header>
 
-    <div class="nav section">
-      <a href="https://silupanda.github.io/blog">blog</a>
-    </div>
+    <main>
+      <section class="section" aria-labelledby="research-heading">
+        <h2 class="section-title" id="research-heading">Research</h2>
 
-    <div class="section">
-      <div class="section-title">About</div>
-      <p class="bio">
-        Software engineer based in the SF Bay Area. Interested in AI and infrastructure.
-      </p>
-    </div>
+        <div class="item">
+          <div>
+            <span class="item-title">FinVerBench: Benchmark Validity and Calibration in Large Language Model Financial Statement Verification</span>
+            <span class="item-meta">(<em>arXiv:2605.29586</em>, May 2026)</span>
+          </div>
+          <div class="item-links">
+            <a href="https://arxiv.org/abs/2605.29586">Paper</a><span class="sep">&middot;</span><a href="https://github.com/SiluPanda/finverification-bench">Code</a><span class="sep">&middot;</span><a href="https://ailedger.uk/blog/review-ai-accuracy-financial-statements">The AI Ledger</a>
+          </div>
+          <p class="item-desc">
+            Solo-authored SEC 10-K XBRL auditing benchmark across 43 S&amp;P 500 companies; cited in ACM ICAIF 2026 (reproduced in FAAB &sect;4.5 and MIT/CMU survey) and ACL FinNLP 2026.
+          </p>
+        </div>
 
-    <div class="section">
-      <div class="section-title">Experience</div>
-      <div class="entry">
-        <span class="entry-role">ML Infrastructure Engineer</span>
-        <span class="entry-org">&mdash; LinkedIn</span>
-      </div>
-      <div class="entry">
-        <span class="entry-role">Software Engineer</span>
-        <span class="entry-org">&mdash; Kayrros</span>
-      </div>
-    </div>
+        <div class="item">
+          <div>
+            <span class="item-title">GateAudit: Exact-Rational Risk-Limiting Audits with Causal Envelopes and Adaptive Re-Anchoring for Executable Agent Evaluation</span>
+            <span class="item-meta">(<em>arXiv:2611.39541</em>, Nov 2026)</span>
+          </div>
+          <div class="item-links">
+            <a href="https://arxiv.org/abs/2611.39541">Paper</a><span class="sep">&middot;</span><a href="https://github.com/SiluPanda/gateaudit">Code</a><span class="sep">&middot;</span><a href="https://doi.org/10.5281/zenodo.24912629">Cited in Yoo (2026)</a>
+          </div>
+          <p class="item-desc">
+            Anytime-valid exact-rational risk-limiting audits eliminating the (M&minus;1) union bound across SWE-bench Verified, EvalPlus, and AppWorld, reducing oracle evaluations by 54%&ndash;87%.
+          </p>
+        </div>
 
-    <div class="section">
-      <div class="section-title">Education</div>
-      <div class="entry">
-        <span class="entry-role">B.Tech, Computer Science</span>
-        <span class="entry-org">&mdash; IIT Bombay</span>
-      </div>
-    </div>
+        <div class="item">
+          <div>
+            <span class="item-title">Document-to-JSON Open-Weights VLM (<code>foundational-research-text-json-light</code> v5 Apex)</span>
+            <span class="item-meta">(<em>Hugging Face</em>, Dec 2026)</span>
+          </div>
+          <div class="item-links">
+            <a href="https://huggingface.co/silupanda/foundational-research-text-json-light">Model Card</a><span class="sep">&middot;</span><a href="https://huggingface.co/silupanda/foundational-research-text-json-light/blob/main/assets/v5_official_benchmark_report.json">Benchmark Ledger</a><span class="sep">&middot;</span><a href="https://github.com/SiluPanda/foundational-research">Training Repo</a>
+          </div>
+          <p class="item-desc">
+            Apache-2.0 Gemma 4 E4B rsLoRA adapter evaluated across 558 public multilingual, handwritten, receipt, and SEC financial-table documents (88.85% core Soft F1; 97.11% zero-shot custom-schema SROIE-50).
+          </p>
+        </div>
+      </section>
 
-    <div class="section">
-      <div class="section-title">Projects</div>
-      <div class="project">
-        <a href="https://silupanda.github.io/mcp-payload-audit/">mcp-payload-audit</a>
-        <span class="desc">&mdash; Offline size checks and duplication diagnostics for saved MCP tool results</span>
-      </div>
-      <div class="project">
-        <a href="https://silupanda.github.io/ucm/">universal-context-manager</a>
-        <span class="desc">&mdash; Local-first, human-governed context shared across AI coding tools</span>
-      </div>
-      <div class="project">
-        <a href="https://github.com/SiluPanda/weav">weav</a>
-        <span class="desc">&mdash; In-memory context graph database in Rust, purpose-built for AI/LLM workloads</span>
-      </div>
-      <div class="project">
-        <a href="https://github.com/SiluPanda/sweteam">sweteam</a>
-        <span class="desc">&mdash; Orchestrates your coding agents, so you don't have to</span>
-      </div>
-      <div class="project">
-        <a href="https://github.com/SiluPanda/agent-crawl">agent-crawl</a>
-        <span class="desc">&mdash; High performance, typesafe web crawler built for LLM agents</span>
-      </div>
-      <div class="project">
-        <a href="https://github.com/SiluPanda/maze-solver-reinforcement-learning">maze-solver</a>
-        <span class="desc">&mdash; A smart agent that solves an escaping maze using MDP</span>
-      </div>
-      <div class="project">
-        <a href="https://github.com/SiluPanda/pith">pith</a>
-        <span class="desc">&mdash; AI-native task management for humans &amp; agents. MCP-first, CLI-native</span>
-      </div>
-      <div class="project">
-        <a href="https://marketonepager.com">marketonepager.com</a>
-        <span class="desc">&mdash; Multi-agent market research, one-pager investment theses (closed source)</span>
-      </div>
-    </div>
+      <section class="section" aria-labelledby="oss-heading">
+        <h2 class="section-title" id="oss-heading">Open Source Contributions</h2>
 
-    <div class="section">
-      <div class="section-title">Links</div>
-      <div class="links">
-        <a href="mailto:pandasilu428@gmail.com">email</a>
-        <a href="https://www.linkedin.com/in/silu-panda-968a41106/">linkedin</a>
-        <a href="https://www.github.com/SiluPanda">github</a>
-      </div>
-    </div>
+        <div class="oss-item">
+          <strong>vLLM</strong> &mdash; Fixed multi-node NVIDIA GB200 NVL72 MNNVL CUDA IPC startup aborts (<a href="https://github.com/vllm-project/vllm/pull/55835">PR #55835</a>, <a href="https://github.com/vllm-project/vllm/releases/tag/v0.34.0">v0.34.0</a>); gated Transformers v5 model tests (<a href="https://github.com/vllm-project/vllm/pull/40907">PR #40907</a>, <a href="https://github.com/vllm-project/vllm/releases/tag/v0.21.0">v0.21.0</a>); invited peer code reviewer on Triton GPU attention kernels (<a href="https://github.com/vllm-project/vllm/pull/69538#pullrequestreview-6105184812">PR #69538</a>).
+        </div>
+
+        <div class="oss-item">
+          <strong>Microsoft ONNX Runtime &amp; llguidance</strong> &mdash; Eliminated concurrent XNNPACK allocator initialization races (<code>PR #32489</code>, <a href="https://github.com/SiluPanda/onnxruntime/commit/cdc43f67cc">commit</a>) and propagated nested subgraph initializer callbacks in <code>OrtGraphToProto</code> (<code>PR #34159</code>, <a href="https://github.com/SiluPanda/onnxruntime/commit/39eec84541">commit</a>); extended Rust Lark repeat-range lexer in <code>llguidance</code> (<a href="https://github.com/guidance-ai/llguidance/pull/378">PR #378</a>).
+        </div>
+
+        <div class="oss-item">
+          <strong>LiteLLM</strong> &mdash; Fixed synchronous Redis-cluster IAM and Azure Entra ID authentication (<a href="https://github.com/BerriAI/litellm/pull/40204">PR #40204</a>, <a href="https://github.com/BerriAI/litellm/releases/tag/v1.104.0">v1.104.0</a>).
+        </div>
+
+        <div class="oss-item">
+          <strong>Hugging Face bitsandbytes &middot; Qdrant &middot; Braintrust autoevals &middot; Pydantic Logfire &middot; NVIDIA Triton</strong> &mdash; CPU Hub kernel dispatch (<a href="https://github.com/bitsandbytes-foundation/bitsandbytes/pull/2065">bitsandbytes #2065</a>), Python <code>bool</code>/<code>int</code> facet aggregation (<a href="https://github.com/qdrant/qdrant-client/pull/1389">qdrant-client #1389</a>, <a href="https://github.com/qdrant/qdrant-client/releases/tag/v1.19.1">v1.19.1</a>), npm packaging (<a href="https://github.com/braintrustdata/autoevals/pull/216">autoevals #216</a>, <a href="https://github.com/braintrustdata/autoevals/releases/tag/js-0.4.0">js-0.4.0</a>), OTel delta temporality (<a href="https://github.com/pydantic/logfire/pull/2337">logfire #2337</a>), and PyTorch backend threading (<a href="https://github.com/triton-inference-server/pytorch_backend/pull/208">Triton #208</a>).
+        </div>
+
+        <div class="oss-item">
+          <strong>Peer Review &amp; Judging</strong> &mdash; Double-anonymous peer reviewer for Wiley&rsquo;s <em>Intelligent Systems in Accounting, Finance and Management</em> (<a href="https://www.wiley.com/en-cn/journal-finder/journal/isaf">ISAF</a>); <a href="https://www.pyopensci.org/about-peer-review/">pyOpenSci</a> / JOSS-partnered scientific Python reviewer (<a href="https://github.com/pyOpenSci/software-submission/issues/351#issuecomment-7430766353">#351</a>, <a href="https://github.com/pyOpenSci/software-submission/issues/373#issuecomment-7059572459">#373</a>, <a href="https://github.com/pyOpenSci/software-submission/issues/242#issuecomment-6625071993">#242</a>) &amp; Sloan AI-Tooling Focus Group member; <a href="https://edisonawards.com/">2027 Edison Awards</a> Expert Reviewer; hackathon judge at <a href="https://gdg.community.dev/events/details/google-gdg-ahlen-presents-build-with-ai-2026-x-mlh-agentic-ai-hackathon-in-ahlen-nrw/">Build with AI &times; MLH Ahlen</a>, <a href="https://ibm-unsa-hackathon.devpost.com/">IBM Z &times; UNSA Sheridan</a>, and <a href="https://kiro-hacks-cal-poly.devpost.com/">KiroHacks Cal Poly</a>.
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="articles-heading">
+        <h2 class="section-title" id="articles-heading">Articles &amp; Publications</h2>
+
+        <div class="pub-item">
+          <strong>Data Center POST</strong> &mdash; <a href="https://datacenterpost.com/ai-infrastructure-is-running-into-power-grid-and-cooling-limits/"><em>AI Infrastructure Is Running Into Power Grid and Cooling Limits</em></a> <span class="item-meta">(October 2026)</span>
+        </div>
+
+        <div class="pub-item">
+          <strong>The Stack Overflow Blog</strong> &mdash; <a href="https://stackoverflow.blog/2026/09/28/why-model-versioning-is-not-enough-for-production-ai/"><em>Why model versioning is not enough for production AI: An MLOps workflow for evaluating, deploying, and rolling back AI applications</em></a> <span class="item-meta">(September 2026)</span>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="talks-heading">
+        <h2 class="section-title" id="talks-heading">Talks</h2>
+
+        <div class="talk-item">
+          <div class="talk-header">
+            <strong>SF Bay Area ACM Chapter &mdash; 68th Anniversary Featured Lecture</strong> <span class="item-meta">(September 29, 2026)</span>
+          </div>
+          <div class="talk-title">
+            <em>Practical Lessons from Building AI Infrastructure for Billion-User Products with ML Systems</em>
+          </div>
+          <div class="item-links">
+            <a href="https://www.sfbayacm.org/event/practical-lessons-from-building-ai-infrastructure-for-billion-user-products/">ACM Event</a><span class="sep">&middot;</span><a href="https://www.meetup.com/sf-bay-acm/events/315068806/">Meetup (152 RSVPs)</a><span class="sep">&middot;</span><a href="https://svec.org/event/practical-lessons-from-building-ai-infrastructure-for-billion-user-products/">SVEC</a>
+          </div>
+        </div>
+
+        <div class="talk-item">
+          <div class="talk-header">
+            <strong>ChaosCarnival 2027 &mdash; Featured Speaker</strong> <span class="item-meta">(January 27, 2027)</span>
+          </div>
+          <div class="talk-title">
+            <em>When the Tool Never Answers: Chaos Tests for Agent Retry Budgets</em>
+          </div>
+          <div class="item-links">
+            <a href="https://www.harness.io/event/chaoscarnival">Conference Page</a>
+          </div>
+        </div>
+
+        <div class="talk-item">
+          <div class="talk-header">
+            <strong>PyTexas Virtual Meetup</strong> <span class="item-meta">(April 6, 2027)</span>
+          </div>
+          <div class="talk-title">
+            <em>When a Green Test Suite Hides an AI Infrastructure Bug</em>
+          </div>
+          <div class="item-links">
+            <a href="https://www.pytexas.org/meetup/">Meetup Page</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="experience-heading">
+        <h2 class="section-title" id="experience-heading">Experience</h2>
+
+        <div class="entry">
+          <span class="entry-role">ML Infrastructure Engineer</span>
+          <span class="entry-org">&mdash; LinkedIn</span>
+        </div>
+        <div class="entry">
+          <span class="entry-role">Software Engineer</span>
+          <span class="entry-org">&mdash; Kayrros</span>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="education-heading">
+        <h2 class="section-title" id="education-heading">Education</h2>
+
+        <div class="entry">
+          <div>
+            <span class="entry-role">B.Tech, Computer Science</span>
+            <span class="entry-org">&mdash; IIT Bombay</span>
+          </div>
+          <div class="entry-sub">
+            KVPY National Fellow<span class="sep">&middot;</span><a href="https://www.dakshana.org/dakshana_scholars/silu-panda/">Dakshana Scholar</a>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 </body>
 </html>
