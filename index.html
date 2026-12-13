@@ -93,6 +93,7 @@
       padding: 1px 4px;
       border-radius: 3px;
       color: #1a1a1a;
+      overflow-wrap: anywhere;
     }
 
     .item {
@@ -130,22 +131,109 @@
       font-size: 14.5px;
     }
 
-    .oss-item {
-      margin-bottom: 14px;
-      font-size: 15px;
-      color: #555;
+    .oss-project {
+      margin-bottom: 22px;
     }
 
-    .oss-item:last-child {
+    .oss-project:last-child {
       margin-bottom: 0;
     }
 
-    .oss-item strong {
+    .oss-project-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 10px;
+      margin-bottom: 8px;
+    }
+
+    .oss-project-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #1a1a1a;
+      border-bottom-color: #d4d4d4;
+    }
+
+    .oss-project-meta {
+      font-size: 13.5px;
+      color: #777;
+    }
+
+    .oss-list {
+      list-style: none;
+      border-left: 2px solid #ececec;
+      padding-left: 14px;
+    }
+
+    .oss-entry {
+      margin-bottom: 12px;
+    }
+
+    .oss-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .oss-entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .oss-entry-title {
       font-weight: 500;
       color: #1a1a1a;
     }
 
-    .oss-item a {
+    .oss-entry-links {
+      font-size: 13.5px;
+      color: #999;
+      white-space: nowrap;
+    }
+
+    .oss-entry-links a {
+      font-weight: 500;
+      color: #444;
+      border-bottom-color: #d4d4d4;
+    }
+
+    .oss-entry-links a:hover {
+      color: #1a1a1a;
+      border-bottom-color: #1a1a1a;
+    }
+
+    .oss-entry-links a.commit-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 400;
+    }
+
+    .oss-entry-impact {
+      margin-top: 3px;
+      color: #555;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .service-item {
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: #555;
+    }
+
+    .service-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .service-item strong {
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .service-item a {
       font-weight: 500;
     }
 
@@ -303,24 +391,218 @@
       <section class="section" aria-labelledby="oss-heading">
         <h2 class="section-title" id="oss-heading">Open Source Contributions</h2>
 
-        <div class="oss-item">
-          <strong>vLLM</strong> &mdash; Fixed multi-node NVIDIA GB200 NVL72 MNNVL CUDA IPC startup aborts (<a href="https://github.com/vllm-project/vllm/pull/55835">PR #55835</a>, <a href="https://github.com/vllm-project/vllm/releases/tag/v0.34.0">v0.34.0</a>); gated Transformers v5 model tests (<a href="https://github.com/vllm-project/vllm/pull/40907">PR #40907</a>, <a href="https://github.com/vllm-project/vllm/releases/tag/v0.21.0">v0.21.0</a>); invited peer code reviewer on Triton GPU attention kernels (<a href="https://github.com/vllm-project/vllm/pull/69538#pullrequestreview-6105184812">PR #69538</a>).
+        <div class="oss-project">
+          <div class="oss-project-header">
+            <a class="oss-project-name" href="https://github.com/vllm-project/vllm">vLLM</a>
+            <span class="oss-project-meta">vllm-project/vllm &middot; 3 merged PRs &middot; 1 invited kernel review</span>
+          </div>
+          <ul class="oss-list">
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">Cross-node MNNVL CUDA IPC startup fix</span>
+                <span class="oss-entry-links"><a href="https://github.com/vllm-project/vllm/pull/55835">PR #55835</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/vllm-project/vllm/commit/101cfd10011bc104849622709b8f59d7ea9d1ff9">101cfd1</a><span class="sep">&middot;</span><a href="https://github.com/vllm-project/vllm/releases/tag/v0.34.0">v0.34.0</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Kept cross-node NVIDIA GB200 NVL72 MNNVL tensor-parallel groups off node-local CUDA IPC all-reduce and graph-buffer registration, eliminating multi-node startup aborts while preserving eligible MNNVL all-gather and reduce-scatter paths.
+              </p>
+            </li>
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">GLM5Next multi-GPU indexer determinism fix</span>
+                <span class="oss-entry-links"><a href="https://github.com/vllm-project/vllm/pull/58979">PR #58979</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/vllm-project/vllm/commit/98796b49bb966b2db345de4ca5797b0cbcc14d43">98796b4</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Replaced the separately compiled GLM5Next indexer key-normalization leaf with <code>LayerNorm</code> to eliminate rank-local TorchInductor reduction autotuning divergence across TP ranks. Validated end-to-end on 4&times; H200 (<code>TP=4</code>) with <code>GLM-5.3-Flash</code> FP8, preserving <code>gsm8k</code> accuracy and serving throughput.
+              </p>
+            </li>
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">Triton unified attention kernel peer review</span>
+                <span class="oss-entry-links"><a href="https://github.com/vllm-project/vllm/pull/69538#pullrequestreview-6105184812">Review #69538</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/vllm-project/vllm/commit/211a61485c7db7d7463f498d87e467feb79ad530">211a614</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Invited peer reviewer on a causal sliding-window Triton GPU attention optimization; caught an SM90/SM100 <code>maxnreg=168</code> register-spill regression for <code>head_size=512</code> / <code>BLOCK_M &gt; 16</code> and a 3D split-K NaN test gap, both fixed prior to merge.
+              </p>
+            </li>
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">Transformers v5 model test compatibility gate</span>
+                <span class="oss-entry-links"><a href="https://github.com/vllm-project/vllm/pull/40907">PR #40907</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/vllm-project/vllm/commit/c0879d94839a4cc0febba20cc1cb5642fc5c9cc4">c0879d9</a><span class="sep">&middot;</span><a href="https://github.com/vllm-project/vllm/releases/tag/v0.21.0">v0.21.0</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Gated <code>IsaacForConditionalGeneration</code> under Transformers v5 in the model test registry so incompatible custom Hub code does not break CI during the v5 upgrade rollout.
+              </p>
+            </li>
+          </ul>
         </div>
 
-        <div class="oss-item">
-          <strong>Microsoft ONNX Runtime &amp; llguidance</strong> &mdash; Eliminated concurrent XNNPACK allocator initialization races (<code>PR #32489</code>, <a href="https://github.com/SiluPanda/onnxruntime/commit/cdc43f67cc">commit</a>) and propagated nested subgraph initializer callbacks in <code>OrtGraphToProto</code> (<code>PR #34159</code>, <a href="https://github.com/SiluPanda/onnxruntime/commit/39eec84541">commit</a>); extended Rust Lark repeat-range lexer in <code>llguidance</code> (<a href="https://github.com/guidance-ai/llguidance/pull/378">PR #378</a>).
+        <div class="oss-project">
+          <div class="oss-project-header">
+            <a class="oss-project-name" href="https://github.com/microsoft/onnxruntime">Microsoft ONNX Runtime</a>
+            <span class="oss-project-meta">microsoft/onnxruntime &middot; 2 merged PRs</span>
+          </div>
+          <ul class="oss-list">
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">Thread-safe XNNPACK allocator initialization</span>
+                <span class="oss-entry-links"><a href="https://github.com/microsoft/onnxruntime/pull/32489">PR #32489</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/microsoft/onnxruntime/commit/9ac715b48fa29c3ce386a279182345d4b1653047">9ac715b</a><span class="sep">&middot;</span><a href="https://github.com/microsoft/onnxruntime/releases/tag/v1.32.0">v1.32.0</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Synchronized process-wide XNNPACK allocator creation, wrapper context publication, and <code>xnn_initialize</code> with <code>std::call_once</code> plus a 32-thread cold-start subprocess test, eliminating initialization races across concurrent execution providers.
+              </p>
+            </li>
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">Subgraph initializer callbacks in <code>OrtGraphToProto</code></span>
+                <span class="oss-entry-links"><a href="https://github.com/microsoft/onnxruntime/pull/34159">PR #34159</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/microsoft/onnxruntime/commit/22b26d39c0edff53f4fc3e819813b4dba79d6f60">22b26d3</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Forwarded mutable external-data initializer callbacks through recursive subgraph serialization via <code>std::ref</code> while preserving public API signatures, preventing nested initializers from staying inline or dropping callback errors.
+              </p>
+            </li>
+          </ul>
         </div>
 
-        <div class="oss-item">
-          <strong>LiteLLM</strong> &mdash; Fixed synchronous Redis-cluster IAM and Azure Entra ID authentication (<a href="https://github.com/BerriAI/litellm/pull/40204">PR #40204</a>, <a href="https://github.com/BerriAI/litellm/releases/tag/v1.104.0">v1.104.0</a>).
+        <div class="oss-project">
+          <div class="oss-project-header">
+            <a class="oss-project-name" href="https://github.com/BerriAI/litellm">LiteLLM</a>
+            <span class="oss-project-meta">BerriAI/litellm &middot; 1 merged PR</span>
+          </div>
+          <ul class="oss-list">
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">Sync Redis-cluster IAM &amp; Azure Entra ID auth</span>
+                <span class="oss-entry-links"><a href="https://github.com/BerriAI/litellm/pull/40204">PR #40204</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/BerriAI/litellm/commit/2b87b3c873f82f07aa4bff4afa3304d0df1386d5">2b87b3c</a><span class="sep">&middot;</span><a href="https://github.com/BerriAI/litellm/releases/tag/v1.104.0">v1.104.0</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Passed refreshable Azure Entra ID and GCP IAM credential providers directly into synchronous <code>redis-py</code> cluster construction, resolving proxy startup failures where initial connections authenticated before IAM callbacks ran.
+              </p>
+            </li>
+          </ul>
         </div>
 
-        <div class="oss-item">
-          <strong>Hugging Face bitsandbytes &middot; Qdrant &middot; Braintrust autoevals &middot; Pydantic Logfire &middot; NVIDIA Triton</strong> &mdash; CPU Hub kernel dispatch (<a href="https://github.com/bitsandbytes-foundation/bitsandbytes/pull/2065">bitsandbytes #2065</a>), Python <code>bool</code>/<code>int</code> facet aggregation (<a href="https://github.com/qdrant/qdrant-client/pull/1389">qdrant-client #1389</a>, <a href="https://github.com/qdrant/qdrant-client/releases/tag/v1.19.1">v1.19.1</a>), npm packaging (<a href="https://github.com/braintrustdata/autoevals/pull/216">autoevals #216</a>, <a href="https://github.com/braintrustdata/autoevals/releases/tag/js-0.4.0">js-0.4.0</a>), OTel delta temporality (<a href="https://github.com/pydantic/logfire/pull/2337">logfire #2337</a>), and PyTorch backend threading (<a href="https://github.com/triton-inference-server/pytorch_backend/pull/208">Triton #208</a>).
+        <div class="oss-project">
+          <div class="oss-project-header">
+            <a class="oss-project-name" href="https://github.com/guidance-ai/llguidance">llguidance</a>
+            <span class="oss-project-meta">guidance-ai/llguidance &middot; 1 merged PR</span>
+          </div>
+          <ul class="oss-list">
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">Compact Lark tilde repeat-range lexing</span>
+                <span class="oss-entry-links"><a href="https://github.com/guidance-ai/llguidance/pull/378">PR #378</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/guidance-ai/llguidance/commit/bae21e505859b9a338b7aeefaa8a64319ba41831">bae21e5</a><span class="sep">&middot;</span><a href="https://github.com/guidance-ai/llguidance/tree/v1.9.0">v1.9.0</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Normalized greedy number-plus-dot lexing after <code>~</code> in the Rust grammar parser so compact repeat ranges (e.g., <code>HI~0..2</code>) parse cleanly as integer bounds without affecting floating-point literals in constrained decoding.
+              </p>
+            </li>
+          </ul>
         </div>
 
-        <div class="oss-item">
-          <strong>Peer Review &amp; Judging</strong> &mdash; Double-anonymous peer reviewer for Wiley&rsquo;s <em>Intelligent Systems in Accounting, Finance and Management</em> (<a href="https://www.wiley.com/en-cn/journal-finder/journal/isaf">ISAF</a>); <a href="https://www.pyopensci.org/about-peer-review/">pyOpenSci</a> / JOSS-partnered scientific Python reviewer (<a href="https://github.com/pyOpenSci/software-submission/issues/351#issuecomment-7430766353">#351</a>, <a href="https://github.com/pyOpenSci/software-submission/issues/373#issuecomment-7059572459">#373</a>, <a href="https://github.com/pyOpenSci/software-submission/issues/242#issuecomment-6625071993">#242</a>) &amp; Sloan AI-Tooling Focus Group member; <a href="https://edisonawards.com/">2027 Edison Awards</a> Expert Reviewer; hackathon judge at <a href="https://gdg.community.dev/events/details/google-gdg-ahlen-presents-build-with-ai-2026-x-mlh-agentic-ai-hackathon-in-ahlen-nrw/">Build with AI &times; MLH Ahlen</a>, <a href="https://ibm-unsa-hackathon.devpost.com/">IBM Z &times; UNSA Sheridan</a>, and <a href="https://kiro-hacks-cal-poly.devpost.com/">KiroHacks Cal Poly</a>.
+        <div class="oss-project">
+          <div class="oss-project-header">
+            <a class="oss-project-name" href="https://github.com/bitsandbytes-foundation/bitsandbytes">Hugging Face bitsandbytes</a>
+            <span class="oss-project-meta">bitsandbytes-foundation/bitsandbytes &middot; 1 merged PR</span>
+          </div>
+          <ul class="oss-list">
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">Explicit CPU Hub kernel backend selection</span>
+                <span class="oss-entry-links"><a href="https://github.com/bitsandbytes-foundation/bitsandbytes/pull/2065">PR #2065</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/bitsandbytes-foundation/bitsandbytes/commit/967a98118e6766fe354e958f7ac0f8153896fa23">967a981</a><span class="sep">&middot;</span><a href="https://github.com/bitsandbytes-foundation/bitsandbytes/releases/tag/0.51.0">0.51.0</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Passed <code>backend="cpu"</code> explicitly when loading fused CPU 4-bit GEMM kernels from Hugging Face Hub, stopping CUDA PyTorch wheels from inferring the wrong backend and falling back from fused kernels.
+              </p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="oss-project">
+          <div class="oss-project-header">
+            <a class="oss-project-name" href="https://github.com/qdrant/qdrant-client">Qdrant</a>
+            <span class="oss-project-meta">qdrant/qdrant-client &middot; 1 merged PR</span>
+          </div>
+          <ul class="oss-list">
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">Typed local facet aggregation for <code>bool</code> &amp; <code>int</code></span>
+                <span class="oss-entry-links"><a href="https://github.com/qdrant/qdrant-client/pull/1389">PR #1389</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/qdrant/qdrant-client/commit/7b517fbdbd3cd399c649d3529e29123ef61801fc">7b517fb</a><span class="sep">&middot;</span><a href="https://github.com/qdrant/qdrant-client/releases/tag/v1.19.1">v1.19.1</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Keyed local-mode facet deduplication and aggregation on <code>(type_tag, value)</code> so Python&rsquo;s <code>False == 0</code> and <code>True == 1</code> equality no longer collapses boolean and integer payload buckets, preserving deterministic facet counts.
+              </p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="oss-project">
+          <div class="oss-project-header">
+            <a class="oss-project-name" href="https://github.com/braintrustdata/autoevals">Braintrust autoevals</a>
+            <span class="oss-project-meta">braintrustdata/autoevals &middot; 1 merged PR</span>
+          </div>
+          <ul class="oss-list">
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">Unblock strict npm package installation</span>
+                <span class="oss-entry-links"><a href="https://github.com/braintrustdata/autoevals/pull/216">PR #216</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/braintrustdata/autoevals/commit/9546b28d08a4c4f55994e0626e4c327a9caa5ec0">9546b28</a><span class="sep">&middot;</span><a href="https://github.com/braintrustdata/autoevals/releases/tag/js-0.4.0">js-0.4.0</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Removed repo-internal package-manager restrictions from published <code>engines</code> metadata while keeping pnpm pinned for repo development, fixing install failures for npm consumers using <code>engine-strict=true</code>.
+              </p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="oss-project">
+          <div class="oss-project-header">
+            <a class="oss-project-name" href="https://github.com/triton-inference-server/pytorch_backend">NVIDIA Triton</a>
+            <span class="oss-project-meta">triton-inference-server/pytorch_backend &middot; 1 merged PR</span>
+          </div>
+          <ul class="oss-list">
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">CPU threading flags &amp; Python backend scope docs</span>
+                <span class="oss-entry-links"><a href="https://github.com/triton-inference-server/pytorch_backend/pull/208">PR #208</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/triton-inference-server/pytorch_backend/commit/41fd0ec9ba395962d814d2698b290d9e905083d4">41fd0ec</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Clarified which threading flags apply to Python <code>model.py</code> backends versus LibTorch/PT2 (<code>INTER_OP_THREAD_COUNT</code> / <code>INTRA_OP_THREAD_COUNT</code>) and updated broken PyTorch threading links to prevent silent misconfiguration.
+              </p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="oss-project">
+          <div class="oss-project-header">
+            <a class="oss-project-name" href="https://github.com/pydantic/logfire">Pydantic Logfire</a>
+            <span class="oss-project-meta">pydantic/logfire &middot; 1 merged PR</span>
+          </div>
+          <ul class="oss-list">
+            <li class="oss-entry">
+              <div class="oss-entry-head">
+                <span class="oss-entry-title">OTel delta temporality for Web Server Metrics</span>
+                <span class="oss-entry-links"><a href="https://github.com/pydantic/logfire/pull/2337">PR #2337</a><span class="sep">&middot;</span><a class="commit-link" href="https://github.com/pydantic/logfire/commit/2420f25c5b2c6132e404a54cdb4383fceffe797e">2420f25</a><span class="sep">&middot;</span><a href="https://github.com/pydantic/logfire/releases/tag/v5.0.0">v5.0.0</a></span>
+              </div>
+              <p class="oss-entry-impact">
+                Documented the delta-temporality requirement and <code>OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE=delta</code> configuration for OTLP collectors, resolving empty standard dashboards when metrics arrive with cumulative temporality.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="service-heading">
+        <h2 class="section-title" id="service-heading">Peer Review &amp; Judging</h2>
+
+        <div class="service-item">
+          <strong>Academic Journal</strong> &mdash; Double-anonymous peer reviewer for Wiley&rsquo;s <em>Intelligent Systems in Accounting, Finance and Management</em> (<a href="https://www.wiley.com/en-cn/journal-finder/journal/isaf">ISAF</a>).
+        </div>
+
+        <div class="service-item">
+          <strong>Scientific Open Source</strong> &mdash; <a href="https://www.pyopensci.org/about-peer-review/">pyOpenSci</a> / JOSS-partnered scientific Python reviewer (<a href="https://github.com/pyOpenSci/software-submission/issues/351#issuecomment-7430766353">#351</a>, <a href="https://github.com/pyOpenSci/software-submission/issues/373#issuecomment-7059572459">#373</a>, <a href="https://github.com/pyOpenSci/software-submission/issues/242#issuecomment-6625071993">#242</a>) &amp; Sloan AI-Tooling Focus Group member.
+        </div>
+
+        <div class="service-item">
+          <strong>Awards &amp; Hackathons</strong> &mdash; <a href="https://edisonawards.com/">2027 Edison Awards</a> Expert Reviewer; hackathon judge at <a href="https://gdg.community.dev/events/details/google-gdg-ahlen-presents-build-with-ai-2026-x-mlh-agentic-ai-hackathon-in-ahlen-nrw/">Build with AI &times; MLH Ahlen</a>, <a href="https://ibm-unsa-hackathon.devpost.com/">IBM Z &times; UNSA Sheridan</a>, and <a href="https://kiro-hacks-cal-poly.devpost.com/">KiroHacks Cal Poly</a>.
         </div>
       </section>
 
